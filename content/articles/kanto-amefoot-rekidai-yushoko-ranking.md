@@ -58,7 +58,7 @@ cta: sponsor
 
 2014・2015年度の星取表は、KCFAの旧公式サイトに残るページ（[2014年度](https://kcfaold.jp/2014/2014star.html)、[2015年度](https://kcfaold.jp/2015/2015star.html)）で、2016年度以降は現行サイトの星取表（[KCFA｜星取表](https://www.kcfa.jp/result_team/)）で確認しました。
 
-2020・2021年度は、感染症対策の特例として8チームをA・B2ブロック（各3試合）に分け、各ブロックの同順位どうしで順位決定戦を行った方式です（[2020年度](https://www.kcfa.jp/playoff/?season=2020)、[2021年度](https://www.kcfa.jp/playoff/?season=2021)のポストシーズンゲームのページ）。2021年度は法政大学が東日本代表校決定戦で東北大学に56-13で勝ち、甲子園ボウルへ進出しました。2020年度は日本大学が関東代表として甲子園ボウルに出場しています。関東の代表の決まり方は[甲子園ボウル出場校の決め方](../koshien-bowl-shutsujoko-kimekata/index.html)で解説しています。
+2020・2021年度は、感染症対策の特例として8チームをA・B2ブロック（各3試合）に分け、各ブロックの同順位どうしで順位決定戦を行った方式です（[2020年度](https://www.kcfa.jp/playoff/?season=2020)、[2021年度](https://www.kcfa.jp/playoff/?season=2021)のポストシーズンゲームのページ）。2021年度は法政大学が東日本代表校決定戦で東北大学に56-13で勝ち、甲子園ボウルへ進出しました。2020年度は日本大学が関東代表として甲子園ボウルに出場しています。関東の代表の決まり方は[甲子園ボウル出場校の決め方](../koshien-bowl-shutsujoko-kimekata/index.html)で解説しています。全国の決勝にあたる甲子園ボウルの優勝校は[甲子園ボウル歴代優勝校ランキング](../koshien-bowl-rekidai-yushoko-ranking/index.html)で確認できます。
 
 ## データで見るTOP8優勝の傾向
 
@@ -149,7 +149,7 @@ BIG8では、日本大学がBブロックで4勝0敗です（同時点）。最�
 
 ## 本サイトで優勝争いと過去の記録を追う方法
 
-本サイトでは、TOP8・BIG8の順位や日程、過去のシーズン成績を次のページにまとめています。制度そのものは[大学アメフトTOP8とは](../top8-big8-guide/index.html)で解説しています。
+本サイトでは、TOP8・BIG8の順位や日程、過去のシーズン成績を次のページにまとめています。制度そのものは[大学アメフトTOP8とは](../top8-big8-guide/index.html)で、TOP8とBIG8の入れ替え戦の結果は[チャレンジマッチ結果まとめ](../kanto-amefoot-challenge-match-kekka-kako/index.html)で解説しています。
 
 - [TOP8 記録室](../../top8/records/index.html) ― 本サイト収録シーズンの年度別順位・通算成績
 - [TOP8 順位表](../../top8/standings/index.html)

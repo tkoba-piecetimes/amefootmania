@@ -8,7 +8,7 @@ def card(lg, m, prefix=''):
     score=f"{m['home_score']} – {m['away_score']}" if played else 'VS'
     status='試合終了' if played else ('結果反映待ち' if m.get('date') and m['date']<date.today().isoformat() else '試合予定')
     tie=f" / {m[m['winner']]} タイブレーク勝利" if played and m['home_score']==m['away_score'] and m.get('winner') in ('home','away') else ''
-    return f'''<a class="match-card" href="{prefix}{lg['code']}/matches/{m['id']}/index.html"><span class="match-meta">{e(m.get('date') or '日程未定')} · {e(m['category'])}</span><span class="match-teams"><span>{e(m['home'])}</span><strong>{score}</strong><span>{e(m['away'])}</span></span><span class="match-meta">{status}{e(tie)}{(' / '+e(m['venue'])) if m.get('venue') else ''}</span></a>'''
+    return f'''<a class="match-card" href="{prefix}{lg['code']}/matches/{m['id']}/"><span class="match-meta">{e(m.get('date') or '日程未定')} · {e(m['category'])}</span><span class="match-teams"><span>{e(m['home'])}</span><strong>{score}</strong><span>{e(m['away'])}</span></span><span class="match-meta">{status}{e(tie)}{(' / '+e(m['venue'])) if m.get('venue') else ''}</span></a>'''
 
 
 def build(g, leagues, articles, meta):
@@ -16,7 +16,7 @@ def build(g, leagues, articles, meta):
     recent=sorted([(lg,m) for lg,m in current if m['status']=='played'],key=lambda x:x[1].get('date') or '',reverse=True)
     upcoming=sorted([(lg,m) for lg,m in current if m['status']=='scheduled' and m.get('date') and m['date']>=date.today().isoformat()],key=lambda x:x[1]['date'])
     team_count=len({t for lg in leagues for t in lg['teams']})
-    league_cards=''.join(f'''<a class="league-card" href="{lg['code']}/index.html"><span>KANTO COLLEGE FOOTBALL</span><h3>{e(lg['label'])}</h3><p>{len(lg['teams'])}チーム · {lg['meta']['season_year']} SEASON</p><b>日程・順位・チームを見る ↗</b></a>''' for lg in leagues)
+    league_cards=''.join(f'''<a class="league-card" href="{lg['code']}/"><span>KANTO COLLEGE FOOTBALL</span><h3>{e(lg['label'])}</h3><p>{len(lg['teams'])}チーム · {lg['meta']['season_year']} SEASON</p><b>日程・順位・チームを見る ↗</b></a>''' for lg in leagues)
     body=f'''<div class="season-strip">COLLEGE FOOTBALL {meta['season_year']}<span>関東学生 TOP8・BIG8</span></div>
     <section class="editorial-hero"><img src="assets/hero.jpg" width="1600" height="900" alt="アメリカンフットボールのイメージ"><div class="hero-copy"><p class="eyebrow">EVERY DOWN. EVERY GAME.</p><h1>一球に、<br>すべてを。</h1><p>仲間の勝利も、ライバルの一戦も。<br>大学アメフトの熱を、ここから。</p><div class="hero-actions"><a class="primary-link" href="matches/index.html">試合結果をチェック →</a><a href="myteam/index.html">マイチームを選ぶ →</a></div><div class="hero-stats"><span><b>{len(leagues)}</b> カテゴリ</span><span><b>{team_count}</b> チーム</span><span><b>{meta['season_year']}</b> SEASON</span></div></div></section>
     <section><div class="section-heading"><div><p class="eyebrow">01 / MATCH CENTER</p><h2>試合の熱を、追いかけよう。</h2></div><a href="matches/index.html">全日程・結果 →</a></div><h3>最新の掲載結果</h3><div class="match-grid">{''.join(card(lg,m) for lg,m in recent[:4]) or '<p>掲載結果はまだありません。</p>'}</div><h3>次のキックオフ</h3><div class="match-grid">{''.join(card(lg,m) for lg,m in upcoming[:2]) or '<p>今後の確定日程は未掲載です。</p>'}</div><p class="note">情報更新：{e(meta['fetched_at'][:10])}。連盟公表データを掲載しています。ライブ速報ではありません。</p></section>
@@ -42,12 +42,12 @@ def build(g, leagues, articles, meta):
     for lg in leagues:
         for year,ms in lg['matches_by_year']:
             for m in ms:
-                dataset['matches'].append(dict(m,year=year,league=lg['code'],league_label=lg['label'],url=f"{lg['code']}/matches/{m['id']}/index.html" if year==lg['meta']['season_year'] else None))
+                dataset['matches'].append(dict(m,year=year,league=lg['code'],league_label=lg['label'],url=f"{lg['code']}/matches/{m['id']}/" if year==lg['meta']['season_year'] else None))
         for year,standings in [(lg['meta']['season_year'],lg['standings'])]+[(h['year'],h['standings']) for h in lg['hist']]:
             for block,entries in standings.items():
                 dataset['standings'].append({'year':year,'league':lg['code'],'block':block,'entries':entries,'source':f'https://www.kcfa.jp/result_team/?season={year}'})
         for t,info in lg['teams'].items():
-            dataset['teams'].append({'team':t,'league':lg['code'],'label':lg['label'],'url':f"{lg['code']}/clubs/{info['slug']}/index.html"})
+            dataset['teams'].append({'team':t,'league':lg['code'],'label':lg['label'],'url':f"{lg['code']}/clubs/{info['slug']}/"})
     (g.SITE/'assets'/'football-data.json').write_text(json.dumps(dataset,ensure_ascii=False),encoding='utf-8')
     for archive in [False,True]:
         slug='archive' if archive else 'matches'

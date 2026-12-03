@@ -1,0 +1,16 @@
+{
+  "until": "2026-12-14",
+  "note": "リライト対照比較（処置・対照）の対象ページ。until より前の間、関連リンクのリンク先に選ばない",
+  "paths": [
+    "/",
+    "/top8/",
+    "/big8/standings/",
+    "/articles/american-football-watching-guide/",
+    "/articles/amefoot-tiebreak-rule-guide/",
+    "/articles/kanto-amefoot-junihyo-guide/",
+    "/articles/koshien-bowl-shutsujoko-kimekata/",
+    "/top8/standings/",
+    "/articles/amefoot-tsuyoi-daigaku-guide/",
+    "/articles/top8-big8-guide/"
+  ]
+}

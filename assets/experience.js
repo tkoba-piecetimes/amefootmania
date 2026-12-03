@@ -1,7 +1,8 @@
 'use strict';
 (() => {
   const app=document.querySelector('.football-app');
-  document.querySelectorAll('.global-nav a').forEach(a=>{if(new URL(a.href).pathname===location.pathname)a.setAttribute('aria-current','page');});
+  const dir=p=>p.replace(/index\.html$/,'');
+  document.querySelectorAll('.global-nav a').forEach(a=>{const u=new URL(a.href);if(!u.hash&&dir(u.pathname)===dir(location.pathname))a.setAttribute('aria-current','page');});
   if(!app)return;
   const root=new URL('../',location.href),mode=app.dataset.mode;
   const esc=s=>String(s??'—').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -22,7 +23,7 @@
         const recent=ms.filter(m=>m.status==='played').sort((a,b)=>(b.date||'').localeCompare(a.date||'')).slice(0,3);
         const next=ms.filter(m=>status(m)==='upcoming').sort((a,b)=>(a.date||'9999').localeCompare(b.date||'9999')).slice(0,3);
         const pending=ms.filter(m=>status(m)==='awaiting');
-        out.innerHTML=`<p>${data.teams.filter(t=>t.team===team).map(t=>`<a class="primary-link" href="${esc(new URL(t.url,root).href)}">${esc(t.label)}のチームページ →</a>`).join(' ')}</p><h2>次の試合</h2><div class="match-grid">${next.map(match).join('')||'<p>今後の確定日程は未掲載です。</p>'}</div><h2>直近の結果</h2><div class="match-grid">${recent.map(match).join('')||'<p>掲載結果はありません。</p>'}</div>${pending.length?`<h2>結果反映待ち</h2><div class="match-grid">${pending.map(match).join('')}</div>`:''}<p><a href="../archive/index.html?team=${encodeURIComponent(team)}&year=all">この大学の過去の記録 →</a></p>`;
+        out.innerHTML=`<p>${data.teams.filter(t=>t.team===team).map(t=>`<a class="primary-link" href="${esc(new URL(t.url,root).href)}">${esc(t.label)}のチームページ →</a>`).join(' ')}</p><h2>次の試合</h2><div class="match-grid">${next.map(match).join('')||'<p>今後の確定日程は未掲載です。</p>'}</div><h2>直近の結果</h2><div class="match-grid">${recent.map(match).join('')||'<p>掲載結果はありません。</p>'}</div>${pending.length?`<h2>結果反映待ち</h2><div class="match-grid">${pending.map(match).join('')}</div>`:''}<p><a href="../archive/?team=${encodeURIComponent(team)}&year=all">この大学の過去の記録 →</a></p>`;
       }
       select.addEventListener('change',()=>draw(true));document.getElementById('clear-favorite').addEventListener('click',()=>{select.value='';draw(true);});draw();return;
     }

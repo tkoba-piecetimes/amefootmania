@@ -1,0 +1,323 @@
+{
+ "id": "national-2026",
+ "name": "全日本大学アメリカンフットボール選手権",
+ "nickname": "全日本大学選手権",
+ "full_name": "2026年度 全日本大学アメリカンフットボール選手権（決勝は毎日甲子園ボウル）",
+ "edition": "2026年度",
+ "year": 2026,
+ "sport": "American football",
+ "organizer": "日本学生アメリカンフットボール協会",
+ "entrant_unit": "校",
+ "start_word": "キックオフ",
+ "as_of": "2026-12-04T02:57:47+09:00",
+ "sources": [
+  {
+   "label": "関東学生アメリカンフットボール連盟 ポストシーズンゲーム（全日本大学選手権・入替戦の日程と結果）",
+   "url": "https://www.kcfa.jp/playoff/?season=2026"
+  }
+ ],
+ "rounds": [
+  {
+   "id": "r1",
+   "name": "1回戦",
+   "note": "地区代表どうしが対戦する最初のラウンド。",
+   "groups": [],
+   "knockout": [
+    {
+     "date": "2026-11-01",
+     "time": "12:00",
+     "venue": "厚別公園競技場",
+     "home": "北海道大学",
+     "home_label": "北海道",
+     "away": "金沢大学",
+     "away_label": "北陸",
+     "home_score": 0,
+     "away_score": 28,
+     "extra_time": false,
+     "pk": null,
+     "no": 1,
+     "stage": "ニッテンシュガーボウル",
+     "group": null
+    },
+    {
+     "date": "2026-11-08",
+     "time": "13:00",
+     "venue": "平和台陸上競技場",
+     "home": "九州大学",
+     "home_label": "九州",
+     "away": "山口大学",
+     "away_label": "中四国",
+     "home_score": 35,
+     "away_score": 12,
+     "extra_time": false,
+     "pk": null,
+     "no": 2,
+     "stage": null,
+     "group": null
+    }
+   ]
+  },
+  {
+   "id": "r2",
+   "name": "2回戦",
+   "note": "1回戦の勝者と、2回戦から出場する地区の代表が対戦する。",
+   "groups": [],
+   "knockout": [
+    {
+     "date": "2026-11-14",
+     "time": "13:00",
+     "venue": "新日本ガス球技メドウ",
+     "home": "中京大学",
+     "home_label": "東海",
+     "away": "九州大学",
+     "away_label": "九州",
+     "home_score": 35,
+     "away_score": 23,
+     "extra_time": false,
+     "pk": null,
+     "no": 3,
+     "stage": "CENTRAL JAPAN BOWL",
+     "group": null
+    },
+    {
+     "date": "2026-11-22",
+     "time": "12:00",
+     "venue": "ユアテックスタジアム仙台",
+     "home": "東北大学",
+     "home_label": "東北",
+     "away": "金沢大学",
+     "away_label": "北陸",
+     "home_score": 19,
+     "away_score": 13,
+     "extra_time": false,
+     "pk": null,
+     "no": 4,
+     "stage": "AOBA BOWL",
+     "group": null
+    }
+   ]
+  },
+  {
+   "id": "r3",
+   "name": "準々決勝",
+   "note": "関東・関西の上位校が加わり、8校で行う。",
+   "groups": [],
+   "knockout": [
+    {
+     "date": "2026-11-28",
+     "time": "14:00",
+     "venue": "駒沢陸上競技場",
+     "home": "立教大学",
+     "home_label": "関東2位",
+     "away": "関西大学",
+     "away_label": "関西3位",
+     "home_score": 21,
+     "away_score": 13,
+     "extra_time": false,
+     "pk": null,
+     "no": 5,
+     "stage": "第1試合",
+     "group": null
+    },
+    {
+     "date": "2026-11-28",
+     "time": "14:45",
+     "venue": "スピアーズえどりくフィールド",
+     "home": "法政大学",
+     "home_label": "関東1位",
+     "away": "東北大学",
+     "away_label": "東北",
+     "home_score": 21,
+     "away_score": 14,
+     "extra_time": false,
+     "pk": null,
+     "no": 6,
+     "stage": "第2試合",
+     "group": null
+    },
+    {
+     "date": "2026-11-29",
+     "time": "12:00",
+     "venue": "神戸ユニバー記念競技場",
+     "home": "関西学院大学",
+     "home_label": "関西1位",
+     "away": "中京大学",
+     "away_label": "東海",
+     "home_score": 41,
+     "away_score": 7,
+     "extra_time": false,
+     "pk": null,
+     "no": 7,
+     "stage": "第3試合",
+     "group": null
+    },
+    {
+     "date": "2026-11-29",
+     "time": "15:00",
+     "venue": "神戸ユニバー記念競技場",
+     "home": "立命館大学",
+     "home_label": "関西2位",
+     "away": "早稲田大学",
+     "away_label": "関東3位",
+     "home_score": 17,
+     "away_score": 3,
+     "extra_time": false,
+     "pk": null,
+     "no": 8,
+     "stage": "第4試合",
+     "group": null
+    }
+   ]
+  },
+  {
+   "id": "r4",
+   "name": "準決勝",
+   "note": "長居ボウル（関西）と Tokyo Bowl in Kawasaki（関東）の2試合。",
+   "groups": [],
+   "knockout": [
+    {
+     "date": "2026-12-05",
+     "time": "12:05",
+     "venue": "ヤンマースタジアム長居",
+     "home": "関西学院大学",
+     "home_label": "関西1位",
+     "away": "立教大学",
+     "away_label": "関東2位",
+     "home_score": null,
+     "away_score": null,
+     "extra_time": false,
+     "pk": null,
+     "no": 9,
+     "stage": "長居ボウル",
+     "group": null
+    },
+    {
+     "date": "2026-12-06",
+     "time": "14:30",
+     "venue": "富士通スタジアム川崎",
+     "home": "法政大学",
+     "home_label": "関東1位",
+     "away": "立命館大学",
+     "away_label": "関西2位",
+     "home_score": null,
+     "away_score": null,
+     "extra_time": false,
+     "pk": null,
+     "no": 10,
+     "stage": "Tokyo Bowl in Kawasaki",
+     "group": null
+    }
+   ]
+  },
+  {
+   "id": "r5",
+   "name": "決勝",
+   "note": "準決勝の勝者2校が、阪神甲子園球場の甲子園ボウルで対戦する。",
+   "groups": [],
+   "knockout": [
+    {
+     "date": "2026-12-20",
+     "time": "13:45",
+     "venue": "阪神甲子園球場",
+     "home": null,
+     "home_label": "【長居ボウル勝者】",
+     "away": null,
+     "away_label": "【Tokyo Bowl勝者】",
+     "home_score": null,
+     "away_score": null,
+     "extra_time": false,
+     "pk": null,
+     "no": 11,
+     "stage": "ファミリーマート杯第81回毎日甲子園ボウル",
+     "group": null
+    }
+   ]
+  }
+ ],
+ "entrants": [
+  {
+   "team": "北海道大学",
+   "region": "北海道",
+   "slot": "代表",
+   "qualification": "北海道代表",
+   "start_round": "1回戦"
+  },
+  {
+   "team": "東北大学",
+   "region": "東北",
+   "slot": "代表",
+   "qualification": "東北代表",
+   "start_round": "2回戦"
+  },
+  {
+   "team": "法政大学",
+   "region": "関東",
+   "slot": "関東1位",
+   "qualification": "関東1位代表",
+   "start_round": "準々決勝"
+  },
+  {
+   "team": "立教大学",
+   "region": "関東",
+   "slot": "関東2位",
+   "qualification": "関東2位代表",
+   "start_round": "準々決勝"
+  },
+  {
+   "team": "早稲田大学",
+   "region": "関東",
+   "slot": "関東3位",
+   "qualification": "関東3位代表",
+   "start_round": "準々決勝"
+  },
+  {
+   "team": "金沢大学",
+   "region": "北陸",
+   "slot": "代表",
+   "qualification": "北陸代表",
+   "start_round": "1回戦"
+  },
+  {
+   "team": "中京大学",
+   "region": "東海",
+   "slot": "代表",
+   "qualification": "東海代表",
+   "start_round": "2回戦"
+  },
+  {
+   "team": "関西学院大学",
+   "region": "関西",
+   "slot": "関西1位",
+   "qualification": "関西1位代表",
+   "start_round": "準々決勝"
+  },
+  {
+   "team": "立命館大学",
+   "region": "関西",
+   "slot": "関西2位",
+   "qualification": "関西2位代表",
+   "start_round": "準々決勝"
+  },
+  {
+   "team": "関西大学",
+   "region": "関西",
+   "slot": "関西3位",
+   "qualification": "関西3位代表",
+   "start_round": "準々決勝"
+  },
+  {
+   "team": "山口大学",
+   "region": "中四国",
+   "slot": "代表",
+   "qualification": "中四国代表",
+   "start_round": "1回戦"
+  },
+  {
+   "team": "九州大学",
+   "region": "九州",
+   "slot": "代表",
+   "qualification": "九州代表",
+   "start_round": "1回戦"
+  }
+ ]
+}

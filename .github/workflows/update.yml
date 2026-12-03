@@ -33,6 +33,8 @@ jobs:
         run: pip install pykakasi
       - name: Fetch KCFA data (TOP8・BIG8)
         run: python pipeline/fetch_amefoot_kanto.py
+      - name: Fetch playoff (全日本大学選手権・入替戦。失敗時は前回の内容を残す)
+        run: python pipeline/fetch_playoff.py
       - name: Generate site
         run: python pipeline/generate_site.py
       - name: Commit updated data & site

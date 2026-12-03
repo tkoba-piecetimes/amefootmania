@@ -14,12 +14,13 @@ URL構造:
 import json
 import re
 import shutil
-from datetime import date
+from datetime import date, datetime
 from html import escape
 from pathlib import Path
 
 import postprocess
 import related
+import tournament
 
 ROOT = Path(__file__).resolve().parent.parent
 DATA = ROOT / "data"
@@ -951,6 +952,91 @@ def build_portal(leagues, articles, meta):
                         desc="関東の大学アメリカンフットボール（TOP8・BIG8）の試合結果・日程・順位表を毎日更新。過去の対戦データも掲載。"))
 
 
+# ---------------------------------------------------------------- 全国大会・入替戦（組み合わせ・日程・結果）
+# data/tournaments/<id>.json があれば /<id>/ にページを作り、ナビ・リーグ日程・比較中でないリーグトップから案内する。
+TOURNAMENTS = [
+    {"id": "national-2026", "nav": "全国大会", "label": "全日本大学選手権2026（甲子園ボウルまで）",
+     "guide": "koshien-bowl-guide", "crumb": "全日本大学選手権2026",
+     "title": "全日本大学アメリカンフットボール選手権2026 組み合わせ・日程・結果・出場校（甲子園ボウルまで）",
+     "h1": "全日本大学アメリカンフットボール選手権 2026年度 組み合わせ・日程・結果",
+     "desc": "全日本大学アメリカンフットボール選手権2026（決勝は12月20日の毎日甲子園ボウル）の組み合わせ・日程・会場・結果・出場校を、"
+             "関東学生アメリカンフットボール連盟の公式発表で確かめて更新。"},
+    {"id": "irekae-2026", "nav": "入替戦", "label": "TOP8・BIG8の入替戦2026",
+     "guide": None, "crumb": "入替戦2026",
+     "title": "アメフト関東学生リーグ 入替戦2026（TOP8・BIG8・2部・3部）日程・組み合わせ・結果",
+     "h1": "関東学生アメフト 入替戦2026（TOP8・BIG8・2部・3部）日程・組み合わせ・結果",
+     "desc": "関東学生アメリカンフットボールリーグの入替戦2026（TOP8とBIG8、BIG8と2部、2部と3部）の日程・会場・組み合わせ・結果を、"
+             "関東学生アメリカンフットボール連盟の公式発表で確かめて更新。"},
+]
+_tournaments = []   # 読み込めた大会（main() で設定）。要素: {"conf":..., "data":...}
+_team_pages = {}    # チーム名（正規化）→ チームページの相対パス（<リーグ>/clubs/<slug>/index.html）
+
+
+def _team_key(name):
+    return re.sub(r"大学$", "大", name.strip())
+
+
+def load_tournaments(leagues):
+    _tournaments.clear()
+    _team_pages.clear()
+    for lg in leagues:
+        for t in lg["teams"].values():
+            _team_pages.setdefault(_team_key(t["team"]), f'{lg["code"]}/clubs/{t["slug"]}/index.html')
+    for conf in TOURNAMENTS:
+        data = tournament.load(DATA / "tournaments" / f'{conf["id"]}.json')
+        if data:
+            _tournaments.append({"conf": conf, "data": data})
+    NAV_ITEMS[:] = [x for x in NAV_ITEMS if x[0] != "national-2026/index.html"]
+    if any(t["conf"]["id"] == "national-2026" for t in _tournaments):
+        NAV_ITEMS.insert(1, ("national-2026/index.html", "全国大会"))
+
+
+def tournament_note(path, R):
+    """リーグトップ・日程から全国大会・入替戦ページへの案内。比較中のページ（related.holdout() の対象）には出さない。"""
+    if not _tournaments or f"/{path}/" in related.holdout():
+        return ""
+    links = "、".join(f'<a href="{R}{t["conf"]["id"]}/index.html">{escape(t["conf"]["label"])}の組み合わせ・日程・結果</a>'
+                      for t in _tournaments)
+    return f'<p class="note tournament-note">全国大会・入替戦の最新情報は{links}で確認できます。</p>'
+
+
+def build_tournaments(articles, meta):
+    R = "../"
+    for t in _tournaments:
+        conf, data = t["conf"], t["data"]
+        now = datetime.now(tournament.JST)
+        canonical = f'{SITE_BASE}{conf["id"]}/'
+
+        def link(name):
+            key = _team_key(name)
+            return R + _team_pages[key] if key in _team_pages else None
+
+        total = sum(1 for _ in tournament.iter_matches(data))
+        done = sum(1 for m in tournament.iter_matches(data) if m.get("home_score") is not None)
+        guide = next((a for a in articles if a["slug"] == conf["guide"]), None) if conf["guide"] else None
+        others = [x for x in _tournaments if x is not t]
+        body = (f'<p class="breadcrumb"><a href="{R}matches/index.html">試合・結果</a> › {escape(conf["crumb"])}</p>')
+        body += f'<h1>{escape(conf["h1"])}</h1>'
+        body += (f'<p class="lead">{escape(data["full_name"])}。関東学生アメリカンフットボール連盟の公式発表で確かめた内容を、'
+                 f'{escape(tournament.as_of_jp(data["as_of"]))}時点で掲載しています（結果が出た試合{done}/{total}）。</p>')
+        body += tournament.render_sections(data, now, link)
+        body += gakuchika_data_band("tournament")
+        if guide:
+            body += (f'<p class="note">大会方式・出場までの道のり・歴代の結果は'
+                     f'<a href="{R}articles/{guide["slug"]}/index.html">{escape(guide["title"])}</a>にまとめています。</p>')
+        for o in others:
+            body += (f'<p class="note"><a href="{R}{o["conf"]["id"]}/index.html">{escape(o["conf"]["label"])}の組み合わせ・日程・結果</a>もあります。</p>')
+        body += tournament.sources_html(data)
+        body += contact_cta(R, "tournament")
+        tmeta = dict(meta, sources=data["sources"], fetched_at=data["as_of"])
+        crumbs = [("試合・結果", SITE_BASE + "matches/"), (conf["crumb"], canonical)]
+        write_page(conf["id"],
+                   page(R, f'{conf["title"]} | {SITE_NAME}', body, tmeta, path=f'{conf["id"]}/', desc=conf["desc"],
+                        extra_head=(tournament.jsonld(data, SITE_BASE, canonical, team_label=club_label) + "\n"
+                                    + tournament.breadcrumb_jsonld(crumbs) + "\n"),
+                        page_type="tournament"))
+
+
 # ---------------------------------------------------------------- league pages
 
 def build_league(lg, articles):
@@ -989,6 +1075,7 @@ def build_league(lg, articles):
     for block, entries in standings.items():
         if entries:
             body += f'<section><h2>順位表（{escape(block)}）</h2>' + standings_table(block, entries, L) + '</section>'
+    body += tournament_note(code, R)
     body += gakuchika_data_band("league")
     body += related_block("league", league_name, articles, R, lg, body)
     write_page(code, page(R, f'{league_name} 試合結果・日程・順位表 | {SITE_NAME}', body, meta,
@@ -1009,6 +1096,7 @@ def build_league(lg, articles):
     if awaiting:
         body += ('<section><h2>結果反映待ちの試合</h2>'
                  + match_rows_table(awaiting, L) + "</section>")
+    body += tournament_note(f"{code}/schedule", R)
     body += gakuchika_data_band("schedule")
     body += related_block("schedule", league_name, articles, R, lg, body)
     body += contact_cta(R, "schedule")
@@ -1820,6 +1908,14 @@ button.cta:disabled { opacity:.55; cursor:default; }
   border:1px solid var(--line); border-radius:4px; background:#fff; }
 tr[id^="term-"] { scroll-margin-top:80px; }
 tr[id^="term-"]:target { background:var(--accent-soft); }
+/* 全国大会ページの表: 日付・対戦・スコアをスマホの最初の画面に収める（対戦は折り返す） */
+.tour th, .tour td { padding:.5em .45em; }
+.tour td.when { white-space:nowrap; line-height:1.4; }
+.tour td.vs { white-space:normal; min-width:9em; }
+.tour td.score { white-space:normal; min-width:4.2em; }
+.tour td.stage { white-space:normal; min-width:6em; }
+.tour td.venue { white-space:normal; min-width:8em; max-width:none; }
+.tour-st td:nth-child(2) { white-space:normal; min-width:7em; }
 """
 
 
@@ -1847,10 +1943,12 @@ def main():
             else:
                 shutil.copy(f, SITE / "assets" / f.name)
 
+    load_tournaments(leagues)
     import experience, sys
     experience.build(sys.modules[__name__], leagues, articles, global_meta)
     for lg in leagues:
         build_league(lg, articles)
+    build_tournaments(articles, global_meta)
     build_articles(articles, global_meta)
     build_videos(global_meta)
     build_glossary(global_meta)

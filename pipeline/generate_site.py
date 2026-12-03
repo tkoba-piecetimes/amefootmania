@@ -240,10 +240,15 @@ def h2h_list(a, b, matches_by_year):
     return out
 
 
+def newest_first(ms):
+    """試合を日付の新しい順に並べる（同日は元の並びのまま。日付なしは末尾）。"""
+    return sorted(ms, key=lambda m: m["date"] or "", reverse=True)
+
+
 def recent_results(team, matches, n=3):
     ms = [m for m in matches
           if m["status"] == "played" and team in (m["home"], m["away"])]
-    return list(reversed(ms))[:n]
+    return newest_first(ms)[:n]
 
 
 def result_mark(m, team):
@@ -961,7 +966,7 @@ def build_league(lg, articles):
     scheduled = [m for m in matches if m["status"] == "scheduled"]
     upcoming = [m for m in scheduled if m["date"] and m["date"] >= today][:8]
     awaiting = [m for m in scheduled if m["date"] and m["date"] < today]
-    recent = list(reversed([m for m in played if m["date"]]))[:8]
+    recent = newest_first([m for m in played if m["date"]])[:8]
 
     # リーグトップページのヘッダー画像。hero.jpg同様、assets/league-header.jpg が
     # 無ければ自動非表示（2026-08-27追加）。TOP8・BIG8共通の1枚を使う想定。
@@ -1000,7 +1005,7 @@ def build_league(lg, articles):
         body += ('<section><h2>今後の試合</h2>'
                  + match_rows_table(upcoming_all, L) + "</section>")
     body += ('<section><h2>試合結果</h2>'
-             + match_rows_table(list(reversed(played)), L) + "</section>")
+             + match_rows_table(newest_first(played), L) + "</section>")
     if awaiting:
         body += ('<section><h2>結果反映待ちの試合</h2>'
                  + match_rows_table(awaiting, L) + "</section>")
@@ -1068,7 +1073,7 @@ def build_league(lg, articles):
                      '</div></section>')
         if my_played:
             body += ('<section><h2>試合結果</h2>'
-                     + match_rows_table(list(reversed(my_played)), L)
+                     + match_rows_table(newest_first(my_played), L)
                      + "</section>")
         if my_upcoming:
             body += ('<section><h2>今後の日程</h2>'

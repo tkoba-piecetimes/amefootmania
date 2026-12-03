@@ -20,20 +20,21 @@ def build(g, leagues, articles, meta):
     body=f'''<div class="season-strip">COLLEGE FOOTBALL {meta['season_year']}<span>関東学生 TOP8・BIG8</span></div>
     <section class="editorial-hero"><img src="assets/hero.jpg" width="1600" height="900" alt="アメリカンフットボールのイメージ"><div class="hero-copy"><p class="eyebrow">EVERY DOWN. EVERY GAME.</p><h1>一球に、<br>すべてを。</h1><p>仲間の勝利も、ライバルの一戦も。<br>大学アメフトの熱を、ここから。</p><div class="hero-actions"><a class="primary-link" href="matches/index.html">試合結果をチェック →</a><a href="myteam/index.html">マイチームを選ぶ →</a></div><div class="hero-stats"><span><b>{len(leagues)}</b> カテゴリ</span><span><b>{team_count}</b> チーム</span><span><b>{meta['season_year']}</b> SEASON</span></div></div></section>
     <section><div class="section-heading"><div><p class="eyebrow">01 / MATCH CENTER</p><h2>試合の熱を、追いかけよう。</h2></div><a href="matches/index.html">全日程・結果 →</a></div><h3>最新の掲載結果</h3><div class="match-grid">{''.join(card(lg,m) for lg,m in recent[:4]) or '<p>掲載結果はまだありません。</p>'}</div><h3>次のキックオフ</h3><div class="match-grid">{''.join(card(lg,m) for lg,m in upcoming[:2]) or '<p>今後の確定日程は未掲載です。</p>'}</div><p class="note">情報更新：{e(meta['fetched_at'][:10])}。連盟公表データを掲載しています。ライブ速報ではありません。</p></section>
+    {g.gakuchika_data_band("home")}
     <section id="leagues"><div class="section-heading"><div><p class="eyebrow">02 / THE LEAGUES</p><h2>あなたのリーグは、ここに。</h2></div></div><div class="league-grid">{league_cards}</div><p class="note">掲載対象は関東学生TOP8・BIG8です。ブロック名・年度は各表で確認できます。</p></section>
     <section class="database-promo"><p class="eyebrow">03 / FOOTBALL DATABASE</p><h2>あの対戦を、もう一度。</h2><p>年度・リーグ・大学から試合結果と順位表を探す。</p><a class="primary-link" href="archive/index.html">過去の記録を調べる →</a></section>
     <section><div class="section-heading"><div><p class="eyebrow">04 / JOURNAL</p><h2>アメフトを、もっと深く。</h2></div><a href="articles/index.html">読みもの一覧 →</a></div><div class="digest">{''.join(g.article_card(a,'') for a in articles[:3])}</div><p><a href="articles/american-football-watching-guide/index.html">はじめての観戦ガイド →</a></p></section>
     <section class="support"><h2>ツナカレとつながる</h2><div class="digest">
-    <div class="digest-card support-card"><span class="pr-tag">PR</span><h3>部活を応援する</h3><p class="note">気になる大学アメフト部への協賛・応援はこちらから。</p><a class="cta" href="{e(g.SPONSOR_CTA_URL)}" target="_blank" rel="noopener sponsored" onclick="window.gtag&&gtag('event','cv_sponsor_click')">応援できる部活を探す →</a></div>
-    <div class="digest-card support-card"><span class="pr-tag">PR</span><h3>協賛募集を無料で掲載</h3><p class="note">部活の運営者の方へ。協賛募集ページを無料で開設できます。</p><a class="cta cta-outline" href="{e(g.LISTING_LP_URL)}" target="_blank" rel="noopener sponsored" onclick="window.gtag&&gtag('event','cv_listing_click')">掲載について問い合わせる →</a></div>
-    <div class="digest-card support-card"><span class="pr-tag">PR</span><h3>取材してほしい部活を募集</h3><p class="note">あなたの部活・チームを取材してほしい方はこちらから。</p><a class="cta cta-outline" href="{e(g.MEDIA_CONTACT_URL)}" target="_blank" rel="noopener sponsored" onclick="window.gtag&&gtag('event','cv_media_pr_click')">取材を依頼する →</a></div>
+    <div class="digest-card support-card"><span class="pr-tag">PR</span><h3>部活を応援する</h3><p class="note">気になる大学アメフト部への協賛・応援はこちらから。</p><a class="cta" href="{e(g.SPONSOR_CTA_URL)}" target="_blank" rel="noopener sponsored" {g._gtag_onclick("cv_sponsor_click","support_card")}>応援できる部活を探す →</a></div>
+    <div class="digest-card support-card"><span class="pr-tag">PR</span><h3>協賛募集を無料で掲載</h3><p class="note">部活の運営者の方へ。協賛募集ページを無料で開設できます。</p><a class="cta cta-outline" href="{e(g.LISTING_LP_URL)}" target="_blank" rel="noopener sponsored" {g._gtag_onclick("cv_listing_click","support_card")}>掲載について問い合わせる →</a></div>
+    <div class="digest-card support-card"><span class="pr-tag">PR</span><h3>取材してほしい部活を募集</h3><p class="note">あなたの部活・チームを取材してほしい方はこちらから。</p><a class="cta cta-outline" href="{e(g.MEDIA_CONTACT_URL)}" target="_blank" rel="noopener sponsored" {g._gtag_onclick("cv_media_pr_click","support_card")}>取材を依頼する →</a></div>
     </div></section>'''
     ov=g.page_override('top',meta)
     if ov:
         marker='<section><div class="section-heading"><div><p class="eyebrow">01 / MATCH CENTER'
         assert marker in body
         body=body.replace(marker,'<section class="top-intro">'+ov['intro']+'</section>'+marker,1)
-    g.write_page('',g.page('',ov['title'] if ov else f'{g.SITE_NAME} | 大学アメフトの試合結果・順位・データ',body,meta,desc=ov['desc'] if ov else ''))
+    g.write_page('',g.page('',ov['title'] if ov else f'{g.SITE_NAME} | 大学アメフトの試合結果・順位・データ',body,meta,desc=ov['desc'] if ov else '',page_type='home'))
     options=''.join(f'<option value="{lg["code"]}">{e(lg["label"])}</option>' for lg in leagues)
     teams=sorted({t for lg in leagues for _,ms in lg['matches_by_year'] for m in ms for t in (m['home'],m['away'])})
     team_options=''.join(f'<option>{e(t)}</option>' for t in teams)

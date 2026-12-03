@@ -811,6 +811,17 @@ def related_block(kind, label, articles, R, lg, page_html):
             f'<p class="more"><a href="{R}articles/index.html">読みもの一覧へ →</a></p></section>')
 
 
+def tournament_related(label, articles, R, page_html):
+    """大会ページ末尾の「関連する読みもの」。リーグに紐づかないので news_key・scope は使わない。"""
+    picks = related.for_data_page("match", label, articles, 4, exclude=related.linked_slugs(page_html))
+    if not picks:
+        return ""
+    cards = "".join(article_card(a, R) for a in picks)
+    return ('<section class="related-reads"><h2>関連する読みもの</h2>'
+            f'<div class="digest">{cards}</div>'
+            f'<p class="more"><a href="{R}articles/index.html">読みもの一覧へ →</a></p></section>')
+
+
 def sticky_bar():
     """スマホ幅（768px未満）専用の画面下固定バー。CSSで768px以上は非表示。
     閉じるとsessionStorageに記録しそのセッション中は再表示しない（CTA_VIEW_SCRIPT側で処理）。
@@ -956,15 +967,15 @@ def build_portal(leagues, articles, meta):
 # data/tournaments/<id>.json があれば /<id>/ にページを作り、ナビ・リーグ日程・比較中でないリーグトップから案内する。
 TOURNAMENTS = [
     {"id": "national-2026", "nav": "全国大会", "label": "全日本大学選手権2026（甲子園ボウルまで）",
-     "guide": "koshien-bowl-guide", "crumb": "全日本大学選手権2026",
-     "title": "全日本大学アメリカンフットボール選手権2026 組み合わせ・日程・結果・出場校（甲子園ボウルまで）",
-     "h1": "全日本大学アメリカンフットボール選手権 2026年度 組み合わせ・日程・結果",
+     "guide": "koshien-bowl-guide", "crumb": "全日本大学選手権2026", "related_label": ["甲子園ボウル", "全国"],
+     "title": "大学アメフト全日本選手権2026 組み合わせ・日程・結果（甲子園ボウルまで）",
+     "h1": "大学アメフト全日本選手権2026 組み合わせ・日程・結果",
      "desc": "全日本大学アメリカンフットボール選手権2026（決勝は12月20日の毎日甲子園ボウル）の組み合わせ・日程・会場・結果・出場校を、"
              "関東学生アメリカンフットボール連盟の公式発表で確かめて更新。"},
     {"id": "irekae-2026", "nav": "入替戦", "label": "TOP8・BIG8の入替戦2026",
-     "guide": None, "crumb": "入替戦2026",
-     "title": "アメフト関東学生リーグ 入替戦2026（TOP8・BIG8・2部・3部）日程・組み合わせ・結果",
-     "h1": "関東学生アメフト 入替戦2026（TOP8・BIG8・2部・3部）日程・組み合わせ・結果",
+     "guide": None, "crumb": "入替戦2026", "related_label": ["入れ替え戦", "入替戦"],
+     "title": "関東大学アメフト入れ替え戦2026 日程・組み合わせ・結果（TOP8・BIG8・2部・3部）",
+     "h1": "関東大学アメフト入れ替え戦2026 日程・組み合わせ・結果",
      "desc": "関東学生アメリカンフットボールリーグの入替戦2026（TOP8とBIG8、BIG8と2部、2部と3部）の日程・会場・組み合わせ・結果を、"
              "関東学生アメリカンフットボール連盟の公式発表で確かめて更新。"},
 ]
@@ -1026,6 +1037,7 @@ def build_tournaments(articles, meta):
                      f'<a href="{R}articles/{guide["slug"]}/index.html">{escape(guide["title"])}</a>にまとめています。</p>')
         for o in others:
             body += (f'<p class="note"><a href="{R}{o["conf"]["id"]}/index.html">{escape(o["conf"]["label"])}の組み合わせ・日程・結果</a>もあります。</p>')
+        body += tournament_related(conf["related_label"], articles, R, body)
         body += tournament.sources_html(data)
         body += contact_cta(R, "tournament")
         tmeta = dict(meta, sources=data["sources"], fetched_at=data["as_of"])

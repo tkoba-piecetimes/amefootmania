@@ -1,12 +1,12 @@
 from html import escape as e
-from datetime import date
+import related
 import json
 
 
 def card(lg, m, prefix=''):
     played=m['status']=='played'
     score=f"{m['home_score']} – {m['away_score']}" if played else 'VS'
-    status='試合終了' if played else ('結果反映待ち' if m.get('date') and m['date']<date.today().isoformat() else '試合予定')
+    status='試合終了' if played else ('結果反映待ち' if m.get('date') and m['date']<related.today_jst().isoformat() else '試合予定')
     tie=f" / {m[m['winner']]} タイブレーク勝利" if played and m['home_score']==m['away_score'] and m.get('winner') in ('home','away') else ''
     return f'''<a class="match-card" href="{prefix}{lg['code']}/matches/{m['id']}/"><span class="match-meta">{e(m.get('date') or '日程未定')} · {e(m['category'])}</span><span class="match-teams"><span>{e(m['home'])}</span><strong>{score}</strong><span>{e(m['away'])}</span></span><span class="match-meta">{status}{e(tie)}{(' / '+e(m['venue'])) if m.get('venue') else ''}</span></a>'''
 
@@ -14,7 +14,7 @@ def card(lg, m, prefix=''):
 def build(g, leagues, articles, meta):
     current=[(lg,m) for lg in leagues for m in lg['matches']]
     recent=sorted([(lg,m) for lg,m in current if m['status']=='played'],key=lambda x:x[1].get('date') or '',reverse=True)
-    upcoming=sorted([(lg,m) for lg,m in current if m['status']=='scheduled' and m.get('date') and m['date']>=date.today().isoformat()],key=lambda x:x[1]['date'])
+    upcoming=sorted([(lg,m) for lg,m in current if m['status']=='scheduled' and m.get('date') and m['date']>=related.today_jst().isoformat()],key=lambda x:x[1]['date'])
     team_count=len({t for lg in leagues for t in lg['teams']})
     league_cards=''.join(f'''<a class="league-card" href="{lg['code']}/"><span>KANTO COLLEGE FOOTBALL</span><h3>{e(lg['label'])}</h3><p>{len(lg['teams'])}チーム · {lg['meta']['season_year']} SEASON</p><b>日程・順位・チームを見る ↗</b></a>''' for lg in leagues)
     body=f'''<div class="season-strip">COLLEGE FOOTBALL {meta['season_year']}<span>関東学生 TOP8・BIG8</span></div>

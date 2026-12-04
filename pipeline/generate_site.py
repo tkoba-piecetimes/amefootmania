@@ -1349,6 +1349,24 @@ def build_league(lg, articles):
                         extra_head=jsonld_sports_event(m, league_name),
                         subnav=sub, page_type="match"))
 
+    # ---- 転送ページ（なくなった予定の試合ページ → 同じ日・同じ組み合わせの試合ページ）
+    redirects_file = DATA / "leagues" / code / "redirects.json"
+    if redirects_file.exists():
+        valid_ids = {m["id"] for m in matches}
+        for old_id, new_id in json.loads(redirects_file.read_text(encoding="utf-8")).items():
+            if new_id not in valid_ids or old_id in valid_ids:
+                continue
+            target = f"/{code}/matches/{new_id}/"
+            write_page(f"{code}/matches/{old_id}", (
+                '<!DOCTYPE html>'
+                '<html lang="ja"><head><meta charset="utf-8">'
+                '<meta name="robots" content="noindex, follow">'
+                f'<link rel="canonical" href="{SITE_BASE}{code}/matches/{new_id}/">'
+                f'<meta http-equiv="refresh" content="0; url={target}">'
+                '<title>試合ページは移動しました</title></head><body>'
+                f'<p>試合ページは<a href="{target}">こちら</a>に移動しました。</p>'
+                '</body></html>'))
+
     # ---- records
     if lg["has_records"]:
         build_records(lg)

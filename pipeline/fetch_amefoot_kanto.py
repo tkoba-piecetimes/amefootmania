@@ -229,8 +229,12 @@ GAME_CELL_RE = re.compile(r'(.*?)<span class="score">([^<]*)</span>(.*)', re.DOT
 
 
 def parse_game_cell(raw: str) -> tuple[str, str] | None:
+    """スコアの入っていないセル（今後の試合）だけを (チーム1, チーム2) で返す。
+    スコアが入っている（消化済み）セルは None。"""
     m = GAME_CELL_RE.search(raw)
     if not m:
+        return None
+    if re.search(r"\d", m.group(2)):
         return None
     team1 = TAG_RE.sub("", m.group(1)).strip()
     team2 = TAG_RE.sub("", m.group(3)).strip()
@@ -292,6 +296,35 @@ def parse_upcoming_schedule(html: str, abbrev_index: dict[str, tuple[str, str, s
                     "_league_code": code1,
                 })
     return matches
+
+
+SEED_SUFFIX_RE = re.compile(r"（[A-Z]\d+位）$")
+
+
+def _base_name(name: str) -> str:
+    return SEED_SUFFIX_RE.sub("", name)
+
+
+def _pair_key(m: dict) -> tuple[str, frozenset]:
+    return m["date"], frozenset((_base_name(m["home"]), _base_name(m["away"])))
+
+
+def build_redirects(old_matches: list[dict], new_matches: list[dict],
+                    existing: dict[str, str]) -> dict[str, str]:
+    """前回のデータにあって今回なくなった「予定」の試合ページ id から、
+    同じ日・同じ組み合わせの試合ページ id への転送表を作る（既存の表に追記する）。"""
+    new_ids = {m["id"] for m in new_matches}
+    by_pair = {}
+    for m in new_matches:
+        by_pair.setdefault(_pair_key(m), m["id"])
+    out = dict(existing)
+    for m in old_matches:
+        if m["status"] != "scheduled" or m["id"] in new_ids:
+            continue
+        target = by_pair.get(_pair_key(m))
+        if target and target != m["id"]:
+            out[m["id"]] = target
+    return out
 
 
 def fetch_season(season_year: int, with_upcoming: bool = False) -> dict[str, dict]:
@@ -371,6 +404,17 @@ def main() -> None:
             "source_updated_at": date.today().isoformat(),
             "fetched_at": datetime.now().isoformat(timespec="seconds"),
         }
+        old_path = out_dir / "matches.json"
+        redirects_path = out_dir / "redirects.json"
+        if old_path.exists():
+            old_matches = json.loads(old_path.read_text(encoding="utf-8"))
+            existing = (json.loads(redirects_path.read_text(encoding="utf-8"))
+                        if redirects_path.exists() else {})
+            redirects = build_redirects(old_matches, d["matches"], existing)
+            if redirects:
+                redirects_path.write_text(
+                    json.dumps(redirects, ensure_ascii=False, indent=1, sort_keys=True),
+                    encoding="utf-8")
         (out_dir / "matches.json").write_text(
             json.dumps(d["matches"], ensure_ascii=False, indent=1), encoding="utf-8")
         (out_dir / "standings.json").write_text(

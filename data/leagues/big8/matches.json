@@ -340,6 +340,23 @@
   "note": ""
  },
  {
+  "id": "2026-12-05-senshuudaigaku-a1kurai-vs-nihondaigaku-b1kurai",
+  "date": "2026-12-05",
+  "time": "未定",
+  "category": "BIG8二次上位リーグ",
+  "home": "専修大学（A1位）",
+  "away": "日本大学（B1位）",
+  "home_slug": "senshuudaigaku-a1kurai",
+  "away_slug": "nihondaigaku-b1kurai",
+  "venue": "",
+  "status": "played",
+  "home_score": 7,
+  "away_score": 49,
+  "winner": "away",
+  "pdf_url": "https://www.kcfa.jp/files/user/result_pdf/2026120501.pdf",
+  "note": ""
+ },
+ {
   "id": "2026-11-22-senshuudaigaku-a1kurai-vs-meijigakuindaigaku-b2kurai",
   "date": "2026-11-22",
   "time": "未定",
@@ -507,23 +524,6 @@
   "away_score": 14,
   "winner": "home",
   "pdf_url": "https://www.kcfa.jp/files/user/result_pdf/2026112102.pdf",
-  "note": ""
- },
- {
-  "id": "2026-12-05-senshuudaigaku-a1kurai-vs-nihondaigaku-b1kurai",
-  "date": "2026-12-05",
-  "time": "未定",
-  "category": "BIG8二次上位リーグ",
-  "home": "専修大学（A1位）",
-  "away": "日本大学（B1位）",
-  "home_slug": "senshuudaigaku-a1kurai",
-  "away_slug": "nihondaigaku-b1kurai",
-  "venue": "アミノバイタルフィールド",
-  "status": "scheduled",
-  "home_score": null,
-  "away_score": null,
-  "winner": null,
-  "pdf_url": "",
   "note": ""
  },
  {

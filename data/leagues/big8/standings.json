@@ -145,18 +145,32 @@
  ],
  "BIG8二次上位リーグ": [
   {
+   "team": "日本大学（B1位）",
+   "slug": "nihondaigaku-b1kurai",
+   "points": 21,
+   "wins": 7,
+   "losses": 0,
+   "draws": 0,
+   "games": 7,
+   "rank": 1,
+   "order": 1,
+   "gf": 135,
+   "ga": 14,
+   "goal_diff": "+121"
+  },
+  {
    "team": "専修大学（A1位）",
    "slug": "senshuudaigaku-a1kurai",
    "points": 18,
    "wins": 6,
-   "losses": 0,
+   "losses": 1,
    "draws": 0,
-   "games": 6,
-   "rank": null,
-   "order": null,
-   "gf": 48,
-   "ga": 17,
-   "goal_diff": "+31"
+   "games": 7,
+   "rank": 2,
+   "order": 2,
+   "gf": 55,
+   "ga": 66,
+   "goal_diff": "-11"
   },
   {
    "team": "駒澤大学（A2位）",
@@ -167,7 +181,7 @@
    "draws": 0,
    "games": 6,
    "rank": null,
-   "order": null,
+   "order": 5,
    "gf": 14,
    "ga": 73,
    "goal_diff": "-59"
@@ -181,24 +195,10 @@
    "draws": 0,
    "games": 6,
    "rank": null,
-   "order": null,
+   "order": 6,
    "gf": 7,
    "ga": 79,
    "goal_diff": "-72"
-  },
-  {
-   "team": "日本大学（B1位）",
-   "slug": "nihondaigaku-b1kurai",
-   "points": 18,
-   "wins": 6,
-   "losses": 0,
-   "draws": 0,
-   "games": 6,
-   "rank": null,
-   "order": null,
-   "gf": 86,
-   "ga": 7,
-   "goal_diff": "+79"
   },
   {
    "team": "明治学院大学（B2位）",

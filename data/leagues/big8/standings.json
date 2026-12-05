@@ -177,14 +177,14 @@
    "slug": "komazawadaigaku-a2kurai",
    "points": 9,
    "wins": 3,
-   "losses": 3,
+   "losses": 4,
    "draws": 0,
-   "games": 6,
+   "games": 7,
    "rank": null,
    "order": 5,
-   "gf": 14,
-   "ga": 73,
-   "goal_diff": "-59"
+   "gf": 28,
+   "ga": 94,
+   "goal_diff": "-66"
   },
   {
    "team": "青山学院大学（A3位）",
@@ -217,16 +217,16 @@
   {
    "team": "桜美林大学（B3位）",
    "slug": "oubirindaigaku-b3kurai",
-   "points": 9,
-   "wins": 3,
+   "points": 12,
+   "wins": 4,
    "losses": 3,
    "draws": 0,
-   "games": 6,
+   "games": 7,
    "rank": null,
    "order": null,
-   "gf": 42,
-   "ga": 41,
-   "goal_diff": "+1"
+   "gf": 63,
+   "ga": 55,
+   "goal_diff": "+8"
   }
  ],
  "BIG8二次チャレンジリーグ": [

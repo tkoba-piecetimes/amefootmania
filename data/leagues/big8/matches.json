@@ -459,6 +459,23 @@
   "note": ""
  },
  {
+  "id": "2026-12-05-aoyamagakuindaigaku-a3kurai-vs-meijigakuindaigaku-b2kurai",
+  "date": "2026-12-05",
+  "time": "未定",
+  "category": "BIG8二次上位リーグ",
+  "home": "青山学院大学（A3位）",
+  "away": "明治学院大学（B2位）",
+  "home_slug": "aoyamagakuindaigaku-a3kurai",
+  "away_slug": "meijigakuindaigaku-b2kurai",
+  "venue": "",
+  "status": "played",
+  "home_score": 25,
+  "away_score": 28,
+  "winner": "away",
+  "pdf_url": "https://www.kcfa.jp/files/user/result_pdf/2026120503.pdf",
+  "note": ""
+ },
+ {
   "id": "2026-11-22-aoyamagakuindaigaku-a3kurai-vs-oubirindaigaku-b3kurai",
   "date": "2026-11-22",
   "time": "未定",
@@ -541,23 +558,6 @@
   "away_score": 14,
   "winner": "home",
   "pdf_url": "https://www.kcfa.jp/files/user/result_pdf/2026112102.pdf",
-  "note": ""
- },
- {
-  "id": "2026-12-05-meijigakuindaigaku-b2kurai-vs-aoyamagakuindaigaku-a3kurai",
-  "date": "2026-12-05",
-  "time": "未定",
-  "category": "BIG8二次上位リーグ",
-  "home": "明治学院大学（B2位）",
-  "away": "青山学院大学（A3位）",
-  "home_slug": "meijigakuindaigaku-b2kurai",
-  "away_slug": "aoyamagakuindaigaku-a3kurai",
-  "venue": "アミノバイタルフィールド",
-  "status": "scheduled",
-  "home_score": null,
-  "away_score": null,
-  "winner": null,
-  "pdf_url": "",
   "note": ""
  },
  {

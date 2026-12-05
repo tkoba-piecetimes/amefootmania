@@ -9,7 +9,7 @@
  "organizer": "関東学生アメリカンフットボール連盟",
  "has_final": false,
  "next_note": "「BIG8・1位」などの枠は、リーグの順位が確定した後に連盟の発表で校名が入ります。",
- "as_of": "2026-12-05T17:03:08+09:00",
+ "as_of": "2026-12-05T18:23:38+09:00",
  "sources": [
   {
    "label": "関東学生アメリカンフットボール連盟 ポストシーズンゲーム（全日本大学選手権・入替戦の日程と結果）",
@@ -29,7 +29,7 @@
      "venue": "アミノバイタルフィールド",
      "home": "日本体育大学",
      "home_label": "TOP8・8位",
-     "away": null,
+     "away": "日本大学",
      "away_label": "BIG8・1位",
      "home_score": null,
      "away_score": null,
@@ -45,7 +45,7 @@
      "venue": "アミノバイタルフィールド",
      "home": "東京大学",
      "home_label": "TOP8・7位",
-     "away": null,
+     "away": "専修大学",
      "away_label": "BIG8・2位",
      "home_score": null,
      "away_score": null,

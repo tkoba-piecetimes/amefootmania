@@ -1,0 +1,66 @@
+{
+  "candidateId": "cmx2ok3u503c5jq08iu1lg9g7",
+  "url": "https://amefootmania.jp/articles/amefoot-zouryou-shokuji-menu-guide/",
+  "file": "C:/Users/tatsu/claudecode/amefootmania/content/articles/amefoot-zouryou-shokuji-menu-guide.md",
+  "diagnosedAt": "2026-12-05",
+  "metrics": { "daysSincePublish": 48, "impressions": 72, "avgPosition": 5.9, "stage": "diagnose45" },
+  "targetKeyword": "アメフト 増量 食事 メニュー（推定・frontmatterにkeywordなし）",
+  "serpNote": "C:/Users/tatsu/claudecode/amefootmania/docs/serp-notes/amefoot-zouryou-shokuji-menu-guide-rewrite-20261205.md",
+  "factors": [
+    {
+      "factor": "検索意図の一致",
+      "layer": "article",
+      "finding": "SERPは公的解説PDF・英語の解説・7日献立アプリ・レシピが混在し、意図は『考え方＋具体的な献立例』の複合。本記事は解説型で型は一致しているが、1日例が料理の型（ご飯やパンに卵・納豆…）止まりで、献立型ページより具体度が低い。",
+      "action": "意図は変えずに1日例の表を料理名レベルに具体化（kcal・gは載せない方針を維持）し、『練習がない日』の行を補足する。"
+    },
+    {
+      "factor": "タイトル・スニペット(CTR)",
+      "layer": "article",
+      "finding": "平均5.9位・表示72回で、ページ別CTRは未取得（同順位帯の媒体内平均と比較できない）。タイトル『アメフト 増量メニューの食事の組み立て方』は語順が不自然で、『1日の例』『増やすペース』など結果が前方に出ていない。",
+      "action": "タイトルとdescriptionを、狙いKWを前方に置き、1日の例・増量ペースの目安・公的資料ベースを示す形に書き換える（意図は同一）。"
+    },
+    {
+      "factor": "網羅性・情報量",
+      "layer": "article",
+      "finding": "上位資料が触れる『どのくらいのペースで増やすか』『食べきれないときの工夫』が記事に無い。FAQも無い。",
+      "action": "増量ペースのH2（Larson-Meyerら2022のレビュー、出典明記・断定しない）、食べきれない人の工夫（同レビュー）、FAQ4問を追加する。"
+    },
+    {
+      "factor": "独自性(E-E-A-T)",
+      "layer": "media",
+      "finding": "出典は厚労省・秋田県で明記できているが、上位の公的PDFと同じ情報の整理が中心。docs/primary-sources/ がこのリポに存在せず、匿名化した部員・トレーナーの声を使えない。著者はOrganization『アメフトマニア』のみで監修者なし。",
+      "action": "媒体バックログ: 大学アメフト部員・S&C担当への匿名取材で増量期の食事の一次情報を docs/primary-sources/ に蓄積、栄養系記事の監修者（公認スポーツ栄養士等）と著者ページを整備。記事側は出典の追加（査読レビュー1本）に留める。"
+    },
+    {
+      "factor": "構成・読みやすさ",
+      "layer": "article",
+      "finding": "冒頭2段落が長く、結論（増やすのは除脂肪体重・500〜1,000kcal上乗せ・5〜6回食）が3つ目以降のH2まで出てこない。",
+      "action": "導入の直後に『この記事の結論』を3点の箇条書きで置き、導入1段落目を短くする。"
+    },
+    {
+      "factor": "内部リンク・トピック構造",
+      "layer": "article",
+      "finding": "被リンクは栄養・トレーニング系の10記事からあるが、本記事からはプロテインのタイミング・減量・オフシーズン計画・試合当日の食事・睡眠の姉妹記事へリンクしていない（片方向）。",
+      "action": "該当箇所の本文に5記事への文脈リンクを追加し、本記事を増量の親記事として相互リンクにする。"
+    },
+    {
+      "factor": "ドメイン評価・被リンク",
+      "layer": "media",
+      "finding": "新規ドメインで外部被リンクはほぼ無い想定。SERPは都道府県スポーツ科学センター・大学・海外大手媒体が占め、記事単体で差を埋めにくい。",
+      "action": "媒体バックログ: 栄養系クラスタ（増量・減量・プロテイン・試合当日・貧血・睡眠）をまとめたチーム配布用資料を作り、取材先・大学部への掲載依頼に使う。"
+    },
+    {
+      "factor": "技術・表示",
+      "layer": "media",
+      "finding": "canonical・Article/BreadcrumbList構造化データは出力済み。記事側の不足はFAQ追加時のFAQPage構造化データの有無のみ。姉妹記事 genryo-offseason の参考リンク（JISSウエイトコントロールガイドブックPDF）が404。",
+      "action": "媒体バックログ: テンプレートがFAQ見出しからFAQPageを出力するか確認・未対応なら実装。栄養系記事の外部参考リンクの死活監視を追加（genryo記事の404を修正）。"
+    },
+    {
+      "factor": "CV",
+      "layer": "media",
+      "finding": "CTAは媒体共通のガクチカ例文集（cv_gakuchika_click）と取材募集。増量・食事の読者の関心と直接はつながらないが、記事単体でCTAを差し替える仕組みではない。ページ別CVデータは未取得。",
+      "action": "媒体バックログ: トレーニング・栄養カテゴリ向けのCTA文言（例: 部活の経験を就活でどう話すか）をテンプレ側で出し分けられるか検討。CV計測のページ別取得。"
+    }
+  ],
+  "summary": "5.9位で検索意図は合っているが、上位資料が扱う『増量ペース』『食べきれないときの工夫』とFAQが無く、1日例の具体度と冒頭の結論提示が弱い。記事側でタイトル・結論先出し・増量ペースとFAQの追加・1日例の具体化・姉妹記事への内部リンクを行い、一次情報・監修・被リンク・FAQ構造化データ・CTA出し分けは媒体バックログで扱う。"
+}

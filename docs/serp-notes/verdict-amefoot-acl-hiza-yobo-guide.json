@@ -1,0 +1,78 @@
+{
+  "candidateId": "cmx2ok3ut03cfjq085c5wx2tl",
+  "url": "https://amefootmania.jp/articles/amefoot-acl-hiza-yobo-guide/",
+  "keyword": "アメフト 膝 ACL 怪我 予防法",
+  "stage": "diagnose45",
+  "metrics": { "daysSincePublish": 45, "impressions": 33, "avgPosition": 7.7 },
+  "diagnosedAt": "2026-12-05",
+  "serpNote": "docs/serp-notes/amefoot-acl-hiza-yobo-guide-rewrite-20261205.md",
+  "factors": [
+    {
+      "factor": "検索意図の一致",
+      "layer": "article",
+      "finding": "上位は受傷機転→予防プログラム要素→頻度の解説型で、自記事の型と一致。ずれは無い。",
+      "action": "型は変えない。構成の組み替えはしない。"
+    },
+    {
+      "factor": "タイトル・スニペット(CTR)",
+      "layer": "article",
+      "finding": "表示33回と少なくCTR判定の母数不足。タイトルに具体条件(週2〜3回・10〜15分)やアメフト特有の情報が無く、学会PDF群と並ぶと差が見えにくい。",
+      "action": "タイトルを『アメフトの膝の怪我（ACL損傷）予防法｜週2〜3回・10〜15分の予防トレーニングとポジション別の注意点』に、descriptionをNATA声明とNFLの受傷データに触れる形に書き換える。"
+    },
+    {
+      "factor": "網羅性・情報量",
+      "layer": "article",
+      "finding": "NATA声明の具体条件、アメフト特有の受傷機転(NFLで接触機転47%)、試合中/練習中・芝の種類の差、FAQが無い。頻度・時間は出典なしの『一般に』表現。",
+      "action": "NATA声明の条件を出典付きで追記、『アメフトで起きるACL損傷の特徴』の段落追加、FAQ節を追加。"
+    },
+    {
+      "factor": "独自性(E-E-A-T)",
+      "layer": "article",
+      "finding": "出典は2件(Minds・夢ナビ)のみ。ポジション表は『編集部の目安』で根拠が弱い。amefootmania配下にdocs/primary-sources/が無く匿名化した部員の声は使えない。",
+      "action": "表の下の注記を研究の紹介(HSS Journal 2023・J Knee Surg)に差し替え、出典欄に一次資料を3件追加。数値は伝聞表現・条件付きで書く。"
+    },
+    {
+      "factor": "独自性(E-E-A-T)：一次情報と監修",
+      "layer": "media",
+      "finding": "医療系記事なのに監修者・著者情報が無く(JSON-LDのauthorはOrganization)、部員・トレーナーの一次情報バンクも未整備。",
+      "action": "怪我と予防カテゴリ共通で、トレーナー/理学療法士の監修体制と匿名化した部員アンケート(予防メニューの実施状況)をdocs/primary-sources/に整備する。"
+    },
+    {
+      "factor": "構成・読みやすさ",
+      "layer": "article",
+      "finding": "冒頭に結論(何を・どのくらい)が無い。H2直下の結論先出しは概ねできている。",
+      "action": "導入段落の末尾に結論1文(3分類以上を組み合わせ、練習前10〜15分を週2〜3回)を追加。"
+    },
+    {
+      "factor": "内部リンク・トピック構造",
+      "layer": "article",
+      "finding": "被リンクは同カテゴリ等8記事から既にある。一方、本文からウォームアップ・アジリティ・ハムストリング・スクワット・スパイク・ヘッドギア記事へのリンクが無い(ヘッドギアは文字のみ)。",
+      "action": "6要素リスト直後、着地フォームの小見出し、まとめ前の関連記事、FAQ内にリンクを追加(各リンク先は既存slug)。"
+    },
+    {
+      "factor": "内部リンク・トピック構造(クラスタ)",
+      "layer": "media",
+      "finding": "『怪我と予防』13記事に親記事(ハブ)が無く、各記事が横並び。",
+      "action": "怪我と予防の親記事(部位別一覧)を設計し、各子記事から親へ戻すリンクをテンプレで入れる。"
+    },
+    {
+      "factor": "ドメイン評価・被リンク",
+      "layer": "media",
+      "finding": "上位はNATA・PMC・大学リポジトリ・J-STAGEなど権威ドメインが中心。新規ドメインの記事単体では超えにくい。",
+      "action": "大学アメフト部トレーナー・協会向けに予防メニューの配布資料を作り掲載依頼する。医療系KWは当面『アメフト×部位』の複合KWを優先。"
+    },
+    {
+      "factor": "技術・表示",
+      "layer": "media",
+      "finding": "Article/BreadcrumbListの構造化データは出力済み。記事側で直す点は無い。FAQ追加時にFAQPage構造化データをテンプレが出せるかは未確認。",
+      "action": "記事テンプレでFAQ節からFAQPage(またはQ&A)を出す対応の要否を媒体で判断。"
+    },
+    {
+      "factor": "CV",
+      "layer": "article",
+      "finding": "cta: sponsor。怪我予防を調べる部員・保護者と協賛CTAの距離が遠い。表示33回でCV評価は母数不足。",
+      "action": "CTAの種類は変えず、まとめ末尾に『チームで予防メニューを整えたい部へ』の一文で既存CTA帯へつなぐ文を足すにとどめる。CTA種別の見直しは媒体側で怪我と予防カテゴリ一括で判断。"
+    }
+  ],
+  "summary": "検索意図は一致しており、順位7.7の主因は情報の具体性(NATA声明の条件・アメフト固有の受傷データ・FAQ)の不足と、権威ドメインが並ぶSERPでの独自性の弱さ。記事側は出典付きの事実追記・タイトル改善・内部リンク追加で対応し、監修体制・一次情報バンク・カテゴリの親記事・被リンクは媒体戦略に回す。"
+}

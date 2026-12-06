@@ -231,20 +231,6 @@
  ],
  "BIG8二次チャレンジリーグ": [
   {
-   "team": "東海大学（B5位）",
-   "slug": "toukaidaigaku-b5kurai",
-   "points": 0,
-   "wins": 0,
-   "losses": 6,
-   "draws": 0,
-   "games": 6,
-   "rank": 10,
-   "order": 10,
-   "gf": 21,
-   "ga": 33,
-   "goal_diff": "-12"
-  },
-  {
    "team": "横浜国立大学（A4位）",
    "slug": "yokohamakokuritsudaigaku-a4kurai",
    "points": 12,
@@ -252,8 +238,8 @@
    "losses": 4,
    "draws": 0,
    "games": 7,
-   "rank": null,
-   "order": null,
+   "rank": 7,
+   "order": 7,
    "gf": 49,
    "ga": 36,
    "goal_diff": "+13"
@@ -267,7 +253,7 @@
    "draws": 0,
    "games": 6,
    "rank": null,
-   "order": null,
+   "order": 8,
    "gf": 29,
    "ga": 18,
    "goal_diff": "+11"
@@ -281,9 +267,23 @@
    "draws": 0,
    "games": 7,
    "rank": null,
-   "order": null,
+   "order": 9,
    "gf": 38,
    "ga": 50,
+   "goal_diff": "-12"
+  },
+  {
+   "team": "東海大学（B5位）",
+   "slug": "toukaidaigaku-b5kurai",
+   "points": 0,
+   "wins": 0,
+   "losses": 6,
+   "draws": 0,
+   "games": 6,
+   "rank": 10,
+   "order": 10,
+   "gf": 21,
+   "ga": 33,
    "goal_diff": "-12"
   }
  ]

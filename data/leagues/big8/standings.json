@@ -247,16 +247,16 @@
   {
    "team": "横浜国立大学（A4位）",
    "slug": "yokohamakokuritsudaigaku-a4kurai",
-   "points": 9,
+   "points": 12,
    "wins": 3,
    "losses": 4,
    "draws": 0,
    "games": 7,
    "rank": null,
    "order": null,
-   "gf": 23,
-   "ga": 26,
-   "goal_diff": "-3"
+   "gf": 49,
+   "ga": 36,
+   "goal_diff": "+13"
   },
   {
    "team": "一橋大学（A5位）",
@@ -282,9 +282,9 @@
    "games": 7,
    "rank": null,
    "order": null,
-   "gf": 28,
-   "ga": 24,
-   "goal_diff": "+4"
+   "gf": 38,
+   "ga": 50,
+   "goal_diff": "-12"
   }
  ]
 }

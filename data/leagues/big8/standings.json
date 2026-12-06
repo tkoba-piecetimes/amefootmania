@@ -233,7 +233,7 @@
   {
    "team": "横浜国立大学（A4位）",
    "slug": "yokohamakokuritsudaigaku-a4kurai",
-   "points": 12,
+   "points": 9,
    "wins": 3,
    "losses": 4,
    "draws": 0,
@@ -249,14 +249,14 @@
    "slug": "hitotsubashidaigaku-a5kurai",
    "points": 6,
    "wins": 2,
-   "losses": 4,
+   "losses": 5,
    "draws": 0,
-   "games": 6,
+   "games": 7,
    "rank": null,
    "order": 8,
-   "gf": 29,
-   "ga": 18,
-   "goal_diff": "+11"
+   "gf": 50,
+   "ga": 42,
+   "goal_diff": "+8"
   },
   {
    "team": "国士舘大学（B4位）",
@@ -275,16 +275,16 @@
   {
    "team": "東海大学（B5位）",
    "slug": "toukaidaigaku-b5kurai",
-   "points": 0,
-   "wins": 0,
+   "points": 3,
+   "wins": 1,
    "losses": 6,
    "draws": 0,
-   "games": 6,
+   "games": 7,
    "rank": 10,
    "order": 10,
-   "gf": 21,
-   "ga": 33,
-   "goal_diff": "-12"
+   "gf": 45,
+   "ga": 54,
+   "goal_diff": "-9"
   }
  ]
 }

@@ -79,6 +79,7 @@ level: 入門
 - [アメフト マウスガードの選び方と3種類の違い・手入れ](../amefoot-mouthguard-erabikata-guide/index.html)
 - [アメフト ショルダーパッドの選び方](../amefoot-shoulder-pad-erabikata-guide/index.html)（サイズの測り方とポジション別ポイント）
 - [アメフトの首の鍛え方](../amefoot-kubi-kitaekata-guide/index.html)（脳振盪予防と首の筋力強化）
+- [アメフト クリート（スパイク）の選び方](https://amefootmania.jp/articles/amefoot-cleat-spike-erabikata-guide/)（カットの高さ・スタッド・フィットの確認）<!-- index-lane-link -->
 
 ## まとめ
 

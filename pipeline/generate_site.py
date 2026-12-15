@@ -590,6 +590,7 @@ def page(rel, title, body, meta, *, path="", desc="", extra_head="", og_type="we
     <p>試合データ出典: {src_html}
     （情報更新日: {escape(meta['fetched_at'][:10])}）</p>
     <p>{SITE_NAME}は関東の大学アメリカンフットボールの情報メディアです。掲載の順位・勝ち点・成績は関東学生アメリカンフットボール連盟（KCFA）が公表する星取表の値をそのまま掲載しています。</p>
+    <p>運営：株式会社PieceTimes</p>
   </div>
 </footer>
 {sticky}

@@ -52,6 +52,8 @@ KCFA主催の試合は、東京・神奈川エリアの陸上競技場や球技�
 - [BIG8 試合日程・結果](../../big8/schedule/index.html) ― 会場・対戦カードを確認
 - [大学アメフトの試合時間とルール入門｜初観戦ガイド](../american-football-watching-guide/index.html) ― 観戦前に基本ルールを押さえておきたい方はこちら
 
+今週末のカードとキックオフ時刻を調べる手順は、[大学アメフトの日程を今週末分まで確認する方法｜関東TOP8・BIG8](../kanto-amefoot-nittei-konshumatsu-guide/index.html)で順を追って解説しています。<!-- index-lane-link -->
+
 ルールと持ち物の両方を押さえておけば、初めての観戦でも試合の流れを追いながら安心して楽しめます。
 
 ## 参考リンク

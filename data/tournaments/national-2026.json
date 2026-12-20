@@ -9,7 +9,7 @@
  "organizer": "日本学生アメリカンフットボール協会",
  "entrant_unit": "校",
  "start_word": "キックオフ",
- "as_of": "2026-12-20T08:55:18+09:00",
+ "as_of": "2026-12-20T22:31:02+09:00",
  "sources": [
   {
    "label": "関東学生アメリカンフットボール連盟 ポストシーズンゲーム（全日本大学選手権・入替戦の日程と結果）",
@@ -223,8 +223,8 @@
      "home_label": "関西1位",
      "away": "立命館大学",
      "away_label": "関西2位",
-     "home_score": null,
-     "away_score": null,
+     "home_score": 10,
+     "away_score": 17,
      "extra_time": false,
      "pk": null,
      "no": 11,

@@ -71,7 +71,7 @@ cta: sponsor
 
 公式サイトには、高校生以下は内野自由席（グリーンシート）と外野自由席が無料であると書かれています。入場時に学生証などの提示を求められる場合がある、という注意もあります。無料の対象は、この2つの自由席です。指定席は対象に含まれていませんので、混同しないようにしてください。
 
-高校生で大学アメフトの進路を考えている方にとっては、試合の雰囲気を知る機会になりえます。進学先の選び方については、[高校経験者の大学進学先の選び方](../amefoot-koukou-keikensha-daigaku-shingaku/index.html)や[大学アメフトの推薦入試](../daigaku-amefoot-suisen-nyushi/index.html)で整理しています。
+高校生で大学アメフトの進路を考えている方にとっては、試合の雰囲気を知る機会になりえます。進学先の選び方については、[高校経験者の大学進学先の選び方](../amefoot-koukou-keikensha-daigaku-shingaku/index.html)や[大学アメフトの推薦入試](../daigaku-amefoot-suisen-nyushi/index.html)で整理しています。関東のリーグ戦での学生料金は[大学アメフトは学生無料？高校生以下は無料・大学生は700円から【関東KCFA】](../daigaku-amefoot-nyujo-muryo-gakusei/index.html)にまとめています。
 
 ### グループ応援チケットや企画シート
 

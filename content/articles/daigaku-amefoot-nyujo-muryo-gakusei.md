@@ -114,6 +114,8 @@ KCFAの電子シーズンチケット（全会場）は、一般8,500円、大�
 
 関連記事は、[大学アメフト観戦の持ち物・服装・チケットガイド](../amefoot-stadium-guide/index.html)、[今週末の試合日程の調べ方](../kanto-amefoot-nittei-konshumatsu-guide/index.html)、[大学アメフトをテレビ・配信で見る方法](../amefoot-haishin-tv-miru-hoho-guide/index.html)、[関東大学アメフトの1年間](../amefoot-season-calendar-guide/index.html)です。
 
+観衆の多いカードや少ない時期は、[大学アメフトの観客動員と人気カード](../kanto-amefoot-kanshu-ninki-card/index.html)で、会場別・カード別の観衆数を確認できます。
+
 ## まとめ
 
 - 高校生以下（予備校生を含む）は入場無料です。学生証・生徒証を持って行きます。

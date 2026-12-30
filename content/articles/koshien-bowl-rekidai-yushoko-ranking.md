@@ -187,7 +187,7 @@ cta: sponsor
 
 ## 参考・出典
 
-- 出典A：[Wikipedia「甲子園ボウル」結果一覧・出場校別戦績](https://ja.wikipedia.org/wiki/%E7%94%B2%E5%AD%90%E5%9C%92%E3%83%9C%E3%82%A6%E3%83%AB)（二次情報。編集部で全80回を数え直して使用）
+- 出典A：[Wikipedia「甲子園ボウル」結果一覧・出場校別戦績](https://ja.wikipedia.org/wiki/%E7%94%B2%E5%AD%90%E5%9C%92%E3%83%9C%E3%82%A6%E3%83%AB)（二次情報。編集部で全81回を数え直して使用）
 - 出典B：[SPAIA「甲子園ボウル 歴代優勝校」（2024年12月15日）](https://spaia.jp/column/student/american_football/24602)
 - 出典C：[立命館大学公式「2年連続10度目の日本一達成！」](https://www.ritsumei.ac.jp/sports-culture/sports/topics/detail/?id=958)
 - 出典D：[デイリースポーツ（2017年12月18日）日本大学が27年ぶり21度目の優勝](https://www.daily.co.jp/general/2017/12/18/0010826878.shtml)

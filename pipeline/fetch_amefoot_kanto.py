@@ -22,6 +22,10 @@ kcfa.jp/result_team/?season=YYYY の「星取表」はリーグ区分ごとに
 なお二次リーグ（BIG8二次上位リーグ等）は一次リーグ終了前は「Aブロック1位」等の
 プレースホルダー名で行が埋まっており、実チーム名に解決されるまではブロックごと
 スキップする。
+
+失敗したとき（接続できない・形式が変わった・件数が大きく減った）は、該当のファイルを前回の内容の
+まま残し、独立して安全に書けるぶんだけ書いて非0で終了する。当季（matches/standings/teams/meta）は
+リーグごとにひとまとまり、過去シーズンは年ごとに扱う。
 """
 import json
 import re
@@ -29,12 +33,13 @@ import sys
 from datetime import date, datetime
 from pathlib import Path
 
-from common import fetch
+from common import fetch, report_failure
 from team_slugs import slug_for
 
 BASE = "https://www.kcfa.jp"
 CURRENT_SEASON = 2026
 HISTORY_SEASONS = [2025, 2024, 2023]
+LEAGUE_CODES = ("top8", "big8")
 DATA_DIR = Path(__file__).resolve().parent.parent / "data" / "leagues"
 
 SOURCE_NAME = "関東学生アメリカンフットボール連盟"
@@ -345,100 +350,141 @@ def fetch_season(season_year: int, with_upcoming: bool = False) -> dict[str, dic
             abbrev_index[abbr] = (full, code, b["block_label"])
 
     if with_upcoming:
+        # 取れないと今後の試合が欠けるので、例外のまま上げて当季の取得ごと失敗にする
         try:
             date_html = fetch(f"{BASE}/result_date/")
         except Exception as e:
-            print(f"result_date/ の取得に失敗（今後の試合は未掲載）: {e}", file=sys.stderr)
-            date_html = ""
-        if date_html:
-            already_played_pairs = {
-                frozenset((m["home"], m["away"]))
-                for d in result.values() for m in d["matches"]
-            }
-            for m in parse_upcoming_schedule(date_html, abbrev_index, season_year):
-                if frozenset((m["home"], m["away"])) in already_played_pairs:
-                    continue  # 既に星取表で結果が出ている試合は二重掲載しない
-                code = m.pop("_league_code")
-                result[code]["matches"].append(m)
+            raise RuntimeError(f"result_date/ の取得に失敗: {e}") from e
+        if not MONTH_SECTION_RE.search(date_html):  # オフシーズンでも月別の表は載っている
+            raise ValueError("result_date/ に月別の表がありません（ページの形式が変わった可能性）")
+        already_played_pairs = {
+            frozenset((m["home"], m["away"]))
+            for d in result.values() for m in d["matches"]
+        }
+        for m in parse_upcoming_schedule(date_html, abbrev_index, season_year):
+            if frozenset((m["home"], m["away"])) in already_played_pairs:
+                continue  # 既に星取表で結果が出ている試合は二重掲載しない
+            code = m.pop("_league_code")
+            result[code]["matches"].append(m)
     return result
 
 
-def main() -> None:
+def read_json(path: Path, default):
+    return json.loads(path.read_text(encoding="utf-8")) if path.exists() else default
+
+
+def write_json(path: Path, data, **kw) -> None:
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text(json.dumps(data, ensure_ascii=False, indent=1, **kw), encoding="utf-8")
+
+
+def shrunk(old_count: int, new_count: int) -> bool:
+    # 前回の半分未満（0件を含む）は、正常な増減ではなくページの形式の変化を疑う。前回が0件なら常に書く
+    return new_count * 2 < old_count
+
+
+def check_counts(label: str, old_matches, old_standings, new: dict) -> str | None:
+    """前回より大きく減っていれば理由を返す。"""
+    total = lambda s: sum(len(v) for v in s.values())
+    for name, old_n, new_n in (("試合", len(old_matches), len(new["matches"])),
+                               ("順位表", total(old_standings), total(new["standings"]))):
+        if shrunk(old_n, new_n):
+            return f"{label}の{name}が{old_n}件から{new_n}件に減りました"
+    return None
+
+
+def main() -> int | None:
+    failures: list[str] = []
     try:
         current = fetch_season(CURRENT_SEASON, with_upcoming=True)
     except Exception as e:
-        print(f"当シーズンの取得に失敗: {e}", file=sys.stderr)
-        current = {}
+        failures.append(f"当季の取得に失敗: {e}")
+        current = None
 
-    history_by_code: dict[str, list[tuple[int, dict]]] = {}
+    seasons: dict[int, dict] = {}
     for year in HISTORY_SEASONS:
         try:
             season = fetch_season(year)
         except Exception as e:
-            print(f"{year}シーズンの取得に失敗: {e}", file=sys.stderr)
+            failures.append(f"{year}シーズンの取得に失敗: {e}")
             continue
-        for code, d in season.items():
-            history_by_code.setdefault(code, []).append((year, d))
+        if not season:
+            failures.append(f"{year}シーズンにTOP8・BIG8の表がありません")
+            continue
+        seasons[year] = season
 
-    all_codes = set(current) | set(history_by_code)
     ok = 0
-    for code in sorted(all_codes):
-        league_name = (current[code]["league_name"] if code in current
-                       else history_by_code[code][0][1]["league_name"])
-        d = current.get(code, {"matches": [], "standings": {}, "teams": {}})
-        if not d["teams"] and code in history_by_code:
-            # 当季チームがまだ確定していない場合、直近の過去シーズンのチーム一覧を
-            # 採用してチームページの入り口を確保する（rugbymania と同じ方針）。
-            d = dict(d)
-            d["teams"] = dict(history_by_code[code][0][1]["teams"])
+    for code in LEAGUE_CODES:
+        league_name = code.upper()
         out_dir = DATA_DIR / code
-        out_dir.mkdir(parents=True, exist_ok=True)
-        played = sum(1 for m in d["matches"] if m["status"] == "played")
-        meta = {
-            "code": code,
-            "region": "関東",
-            "league": league_name,
-            "season_year": CURRENT_SEASON,
-            "source": SOURCE_NAME,
-            "source_url": f"{BASE}/result_team/?season={CURRENT_SEASON}",
-            "source_updated_at": date.today().isoformat(),
-            "fetched_at": datetime.now().isoformat(timespec="seconds"),
-        }
-        old_path = out_dir / "matches.json"
-        redirects_path = out_dir / "redirects.json"
-        if old_path.exists():
-            old_matches = json.loads(old_path.read_text(encoding="utf-8"))
-            existing = (json.loads(redirects_path.read_text(encoding="utf-8"))
-                        if redirects_path.exists() else {})
-            redirects = build_redirects(old_matches, d["matches"], existing)
-            if redirects:
-                redirects_path.write_text(
-                    json.dumps(redirects, ensure_ascii=False, indent=1, sort_keys=True),
-                    encoding="utf-8")
-        (out_dir / "matches.json").write_text(
-            json.dumps(d["matches"], ensure_ascii=False, indent=1), encoding="utf-8")
-        (out_dir / "standings.json").write_text(
-            json.dumps(d["standings"], ensure_ascii=False, indent=1), encoding="utf-8")
-        (out_dir / "teams.json").write_text(
-            json.dumps(d["teams"], ensure_ascii=False, indent=1), encoding="utf-8")
-        (out_dir / "meta.json").write_text(
-            json.dumps(meta, ensure_ascii=False, indent=1), encoding="utf-8")
-        print(f"{code}: {league_name} 当季試合{len(d['matches'])}件(結果{played}) チーム{len(d['teams'])}"
-              + ("" if code in current else " [当季データなし・過去のみ]"))
-        ok += 1
+        history = [(y, s[code]) for y, s in seasons.items() if code in s]
+        old_matches = read_json(out_dir / "matches.json", None)
+        # 当季の取得に失敗したときは、当季のファイルに触らない
+        if current is not None and (code in current or history or old_matches is not None):
+            d = dict(current.get(code, {"matches": [], "standings": {}, "teams": {}}))
+            # シーズンが替わった直後は前回の件数と比べない（0件が正しい時期がある）
+            meta_old = read_json(out_dir / "meta.json", {})
+            reason = None
+            if meta_old.get("season_year", CURRENT_SEASON) == CURRENT_SEASON:
+                reason = check_counts(f"{code}の当季", old_matches or [],
+                                      read_json(out_dir / "standings.json", {}), d)
+            if reason:
+                failures.append(reason)
+            else:
+                if not d["teams"]:
+                    # 当季チームがまだ確定していない場合、直近の過去シーズンのチーム一覧を
+                    # 採用してチームページの入り口を確保する（rugbymania と同じ方針）。
+                    # 直近の年が取れていなければ、前回の一覧を優先する。
+                    latest = seasons.get(HISTORY_SEASONS[0], {}).get(code)
+                    d["teams"] = dict(latest["teams"] if latest else
+                                      read_json(out_dir / "teams.json", {})
+                                      or (history[0][1]["teams"] if history else {}))
+                played = sum(1 for m in d["matches"] if m["status"] == "played")
+                meta = {
+                    "code": code,
+                    "region": "関東",
+                    "league": league_name,
+                    "season_year": CURRENT_SEASON,
+                    "source": SOURCE_NAME,
+                    "source_url": f"{BASE}/result_team/?season={CURRENT_SEASON}",
+                    "source_updated_at": date.today().isoformat(),
+                    "fetched_at": datetime.now().isoformat(timespec="seconds"),
+                }
+                redirects_path = out_dir / "redirects.json"
+                if old_matches is not None:
+                    redirects = build_redirects(old_matches, d["matches"], read_json(redirects_path, {}))
+                    if redirects:
+                        write_json(redirects_path, redirects, sort_keys=True)
+                write_json(out_dir / "matches.json", d["matches"])
+                write_json(out_dir / "standings.json", d["standings"])
+                write_json(out_dir / "teams.json", d["teams"])
+                write_json(out_dir / "meta.json", meta)
+                print(f"{code}: {league_name} 当季試合{len(d['matches'])}件(結果{played}) チーム{len(d['teams'])}"
+                      + ("" if code in current else " [当季データなし・過去のみ]"))
+                ok += 1
 
-        hist_dir = out_dir / "history"
-        for year, hd in history_by_code.get(code, []):
-            hist_dir.mkdir(parents=True, exist_ok=True)
+        for year, season in seasons.items():
+            path = out_dir / "history" / f"{year}.json"
+            old = read_json(path, {"matches": [], "standings": {}})
+            hd = season.get(code)
+            new = hd or {"matches": [], "standings": {}}
+            reason = check_counts(f"{code}の{year}シーズン", old["matches"], old["standings"], new)
+            if reason:
+                failures.append(reason)
+                continue
+            if hd is None:
+                continue
             hplayed = sum(1 for m in hd["matches"] if m["status"] == "played")
-            out = {"year": year, "league": hd["league_name"],
-                   "matches": hd["matches"], "standings": hd["standings"]}
-            (hist_dir / f"{year}.json").write_text(
-                json.dumps(out, ensure_ascii=False, indent=1), encoding="utf-8")
+            write_json(path, {"year": year, "league": hd["league_name"],
+                              "matches": hd["matches"], "standings": hd["standings"]})
             print(f"  {year}/{code}: 試合{len(hd['matches'])}件(結果{hplayed})")
 
     print(f"done: {ok} categories (TOP8/BIG8)")
+    if failures:
+        report_failure("リーグ戦の取り込み失敗",
+                       "リーグ戦のデータ取得に失敗。失敗した分は前回の内容を残します: " + " / ".join(failures))
+        return 1
 
 
 if __name__ == "__main__":
-    main()
+    sys.exit(main())

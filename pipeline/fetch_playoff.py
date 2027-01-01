@@ -11,7 +11,6 @@ GitHub Actions では注意（::error::）とジョブの要約にも出す。�
 ジョブを失敗にする。ページには最後に取得できた内容と、その確認日時（as_of）が表示される。
 """
 import json
-import os
 import re
 import sys
 import unicodedata
@@ -19,6 +18,7 @@ from datetime import datetime, timedelta, timezone
 from html import unescape
 from pathlib import Path
 
+import common
 from common import fetch
 
 JST = timezone(timedelta(hours=9))
@@ -192,15 +192,8 @@ def finished(path, final_check):
 
 
 def report_failure(e):
-    """失敗を標準エラー・Actions の注意・ジョブの要約に出す。"""
-    msg = " ".join(f"全日本大学選手権・入替戦のデータ取得に失敗。前回の内容を残します: {e}".split())
-    print(f"[warn] {msg}", file=sys.stderr)
-    if os.environ.get("GITHUB_ACTIONS"):
-        print("::error title=入替戦・全日本大学選手権の取り込み失敗::" + msg.replace("%", "%25"))
-    summary = os.environ.get("GITHUB_STEP_SUMMARY")
-    if summary:
-        with open(summary, "a", encoding="utf-8") as f:
-            f.write(f"### 取り込み失敗\n\n{msg}\n")
+    common.report_failure("入替戦・全日本大学選手権の取り込み失敗",
+                          f"全日本大学選手権・入替戦のデータ取得に失敗。前回の内容を残します: {e}")
 
 
 def main(now=None):

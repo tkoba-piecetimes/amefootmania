@@ -35,7 +35,10 @@ jobs:
         run: pip install pykakasi
       - name: Fetch KCFA data (TOP8・BIG8)
         run: python pipeline/fetch_amefoot_kanto.py
+      # 失敗しても前回の内容で生成・公開まで進め、最後の手順でジョブを失敗にする
       - name: Fetch playoff (全日本大学選手権・入替戦。失敗時は前回の内容を残す)
+        id: playoff
+        continue-on-error: true
         run: python pipeline/fetch_playoff.py
       - name: Generate site
         run: python pipeline/generate_site.py
@@ -113,3 +116,8 @@ jobs:
         uses: actions/deploy-pages@v4
         with:
           artifact_name: ${{ steps.artifact.outputs.name }}
+      - name: Fail the job if the playoff fetch failed
+        if: steps.playoff.outcome == 'failure'
+        run: |
+          echo "入替戦・全日本大学選手権の取り込みに失敗しました（サイトは前回の内容で公開済み）。Fetch playoff のログを確認してください。"
+          exit 1

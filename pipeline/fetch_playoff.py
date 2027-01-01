@@ -6,12 +6,15 @@ data/tournaments/national-2026.json と data/tournaments/irekae-2026.json に保
 データ出典: https://www.kcfa.jp/playoff/?season=2026
 （関東開催分に限らず、全国の全ラウンドが1つの表に載る。入替戦は「順位決定戦・チャレンジマッチ・入れ替え戦」の表）
 
-失敗したとき（接続できない・形式が変わった）は、既存のJSONを書き換えずに終了する。
-ページには最後に取得できた内容と、その確認日時（as_of）が表示される。
+失敗したとき（接続できない・形式が変わった）は、既存のJSONを書き換えずに非0で終了する。
+GitHub Actions では注意（::error::）とジョブの要約にも出す。ワークフローはサイトの公開まで進めてから
+ジョブを失敗にする。ページには最後に取得できた内容と、その確認日時（as_of）が表示される。
 """
 import json
+import os
 import re
 import sys
+import unicodedata
 from datetime import datetime, timedelta, timezone
 from html import unescape
 from pathlib import Path
@@ -28,6 +31,9 @@ ROW_RE = re.compile(r"<tr>(.*?)</tr>", re.S)
 CELL_RE = re.compile(r"<td>(.*?)</td>", re.S)
 SCORE_RE = re.compile(r'<span class="score">(.*?)</span>', re.S)
 SIDE_RE = re.compile(r"^(.+?)（(.+)）$")
+DASH = r"\s*[-‐‑–—−]\s*"
+# 「21－13」「20－20(タイブレーク0-3)」。全角の数字・記号は NFKC で半角にそろえてから当てる
+SCORE_TEXT_RE = re.compile(rf"^(\d+){DASH}(\d+)(?:\s*\(\s*タイブレ[ーイ]ク\s*:?\s*(\d+){DASH}(\d+)\s*\))?$")
 ROUND_RE = re.compile(r"^(1回戦|2回戦|準々決勝|準決勝|決勝)\s*(.*)$")
 CIRCLED = {"①": "第1試合", "②": "第2試合", "③": "第3試合", "④": "第4試合"}
 REGION_ORDER = ["北海道", "東北", "関東", "北陸", "東海", "関西", "中四国", "九州"]
@@ -54,6 +60,19 @@ def parse_side(s):
     return None, s
 
 
+def parse_score(s):
+    """スコア欄 → (home, away, タイブレークの [home, away] または None)。読めない形は ValueError。"""
+    m = SCORE_TEXT_RE.match(unicodedata.normalize("NFKC", s).strip())
+    if not m:
+        raise ValueError(f"スコアを読めません: {s}")
+    hs, as_ = int(m.group(1)), int(m.group(2))
+    if m.group(3) is None:
+        return hs, as_, None
+    if hs != as_:
+        raise ValueError(f"同点でないのにタイブレークの点があります: {s}")
+    return hs, as_, [int(m.group(3)), int(m.group(4))]
+
+
 def parse_row(cells, year=SEASON):
     """日付・曜・時間・会場・対戦・備考 の1行。"""
     if len(cells) != 6:
@@ -66,13 +85,10 @@ def parse_row(cells, year=SEASON):
     iso = f"{year if month >= 4 else year + 1}-{month:02d}-{day:02d}"
     cell = cells[4]
     sm = SCORE_RE.search(cell)
-    hs = as_ = None
+    hs = as_ = tiebreak = None
     if sm:
         left, right = text(cell[:sm.start()]), text(cell[sm.end():])
-        sc = re.match(r"^(\d+)[－-](\d+)$", text(sm.group(1)))
-        if not sc:
-            raise ValueError(f"スコアを読めません: {text(sm.group(1))}")
-        hs, as_ = int(sc.group(1)), int(sc.group(2))
+        hs, as_, tiebreak = parse_score(text(sm.group(1)))
     else:
         parts = text(cell).split("－")
         if len(parts) != 2:
@@ -81,7 +97,8 @@ def parse_row(cells, year=SEASON):
     (hn, hl), (an, al) = parse_side(left), parse_side(right)
     return {"date": iso, "time": f"{int(t.group(1)):02d}:{t.group(2)}", "venue": text(cells[3]) or None,
             "home": hn, "home_label": hl, "away": an, "away_label": al,
-            "home_score": hs, "away_score": as_, "extra_time": False, "pk": None, "remark": text(cells[5])}
+            "home_score": hs, "away_score": as_, "extra_time": False, "pk": None, "tiebreak": tiebreak,
+            "remark": text(cells[5])}
 
 
 def build_national(rows, now):
@@ -174,6 +191,18 @@ def finished(path, final_check):
         return False
 
 
+def report_failure(e):
+    """失敗を標準エラー・Actions の注意・ジョブの要約に出す。"""
+    msg = " ".join(f"全日本大学選手権・入替戦のデータ取得に失敗。前回の内容を残します: {e}".split())
+    print(f"[warn] {msg}", file=sys.stderr)
+    if os.environ.get("GITHUB_ACTIONS"):
+        print("::error title=入替戦・全日本大学選手権の取り込み失敗::" + msg.replace("%", "%25"))
+    summary = os.environ.get("GITHUB_STEP_SUMMARY")
+    if summary:
+        with open(summary, "a", encoding="utf-8") as f:
+            f.write(f"### 取り込み失敗\n\n{msg}\n")
+
+
 def main(now=None):
     nat_path, irk_path = OUT_DIR / "national-2026.json", OUT_DIR / "irekae-2026.json"
     nat_done = finished(nat_path, lambda d: d["rounds"][-1]["knockout"][-1].get("home_score") is not None)
@@ -185,8 +214,8 @@ def main(now=None):
     try:
         nat, irk = build_from_html(fetch(URL), now)
     except Exception as e:  # 取得・解析の失敗時は既存のJSONを残す
-        print(f"[warn] 全日本大学選手権・入替戦のデータ取得に失敗。前回の内容を残します: {e}", file=sys.stderr)
-        return
+        report_failure(e)
+        return 1
     OUT_DIR.mkdir(parents=True, exist_ok=True)
     for path, data in ((nat_path, nat), (irk_path, irk)):
         path.write_text(json.dumps(data, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
@@ -197,4 +226,4 @@ def main(now=None):
 
 
 if __name__ == "__main__":
-    main()
+    sys.exit(main())

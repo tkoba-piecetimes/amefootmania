@@ -107,6 +107,37 @@ class PlayoffParser(unittest.TestCase):
         self.assertEqual(fetch_playoff.parse_row(row(date="1/10"))["date"], "2027-01-10")
 
 
+def score_cell(score):
+    return f'成蹊大学（2部B7位）<span class="score">{score}</span><span class="winner">東洋大学（3部D1位）</span>&nbsp;'
+
+
+class Tiebreak(unittest.TestCase):
+    def test_tiebreak_score_forms(self):
+        for s in ("20－20(タイブレーク0-3)", "20-20（タイブレーク0－3）", "２０－２０　（ タイブレーク ０ − ３ ）",
+                  "20－20 (タイブレイク 0–3)"):
+            m = fetch_playoff.parse_row(row(cell=score_cell(s)))
+            self.assertEqual((m["home_score"], m["away_score"], m["tiebreak"], m["pk"]), (20, 20, [0, 3], None), s)
+            self.assertEqual(tournament.tiebreak_winner(m), "東洋大学")
+
+    def test_normal_score_has_no_tiebreak(self):
+        m = fetch_playoff.parse_row(row(cell=score_cell("31－28")))
+        self.assertEqual((m["home_score"], m["away_score"], m["tiebreak"]), (31, 28, None))
+        self.assertIsNone(tournament.tiebreak_winner(m))
+
+    def test_unreadable_score_is_rejected(self):
+        for s in ("20－20(抽選)", "20－20(タイブレーク)", "中止", "21－20(タイブレーク0-3)"):
+            with self.assertRaises(ValueError, msg=s):
+                fetch_playoff.parse_row(row(cell=score_cell(s)))
+
+    def test_page_shows_tiebreak_and_winner(self):
+        m = match(1, "成蹊大学", "東洋大学", hs=20, as_=20, tiebreak=[0, 3])
+        html = tournament.match_table([m], datetime(2026, 12, 27, tzinfo=JST), None)
+        self.assertIn("20 - 20（タイブレーク 0-3）", html)
+        self.assertIn("東洋大学の勝ち", html)
+        self.assertNotIn("PK", html)
+        self.assertEqual(tournament.score_text(match(2, "A", "B", hs=1, as_=1, pk=[4, 2])), "1 - 1（PK 4-2）")
+
+
 class FetchFailure(unittest.TestCase):
     def test_failure_keeps_previous_files(self):
         with TemporaryDirectory() as d:
@@ -116,7 +147,7 @@ class FetchFailure(unittest.TestCase):
             fetch_playoff.OUT_DIR = out
             fetch_playoff.fetch = lambda url: (_ for _ in ()).throw(OSError("接続できません"))
             try:
-                fetch_playoff.main()
+                self.assertEqual(fetch_playoff.main(), 1)
             finally:
                 fetch_playoff.OUT_DIR, fetch_playoff.fetch = orig_dir, orig_fetch
             self.assertTrue(json.loads((out / "national-2026.json").read_text(encoding="utf-8"))["keep"])
@@ -130,7 +161,7 @@ class FetchFailure(unittest.TestCase):
             fetch_playoff.OUT_DIR = out
             fetch_playoff.fetch = lambda url: "<html>別の形式</html>"
             try:
-                fetch_playoff.main()
+                self.assertEqual(fetch_playoff.main(), 1)
             finally:
                 fetch_playoff.OUT_DIR, fetch_playoff.fetch = orig_dir, orig_fetch
             self.assertTrue(json.loads((out / "irekae-2026.json").read_text(encoding="utf-8"))["keep"])

@@ -16,7 +16,7 @@
   byes       [{team, skips, starts}]   # 前のラウンドの免除（1回戦免除・シード）
   試合: {no, stage, group, date(YYYY-MM-DD|null), time(HH:MM|null), venue|null,
          home|null, home_label, away|null, away_label,
-         home_score|null, away_score|null, extra_time, pk:[h,a]|null}
+         home_score|null, away_score|null, extra_time, pk:[h,a]|null, tiebreak:[h,a]|なし}
         home/away が null のときは未確定の枠（home_label に「Aグループ1位」など）。
   試合・出場校の category（男子・女子など）がある大会は、チームページへのリンクを team_link(name, category) で引く。
   entrant_unit（出場校の数え方。既定「校」）、start_word（開始時刻の呼び方。既定「キックオフ」）、
@@ -104,15 +104,25 @@ def as_of_jp(iso):
 
 
 def score_text(m):
-    """90分・延長・PK戦を含めた表示。延長でスコアが動いた試合は「延長」、PK戦は結果を添える。"""
+    """90分・延長・PK戦を含めた表示。延長でスコアが動いた試合は「延長」、PK戦・タイブレークは結果を添える。"""
     if m.get("home_score") is None:
         return ""
     s = f'{m["home_score"]} - {m["away_score"]}'
     if m.get("pk"):
         return f'{s}（PK {m["pk"][0]}-{m["pk"][1]}）'
+    if m.get("tiebreak"):
+        return f'{s}（タイブレーク {m["tiebreak"][0]}-{m["tiebreak"][1]}）'
     if m.get("extra_time"):
         return f"{s}（延長）"
     return s
+
+
+def tiebreak_winner(m):
+    """同点をタイブレークで決着した試合の勝者の校名。該当しなければ None。"""
+    tb = m.get("tiebreak")
+    if not tb or tb[0] == tb[1]:
+        return None
+    return m.get("home" if tb[0] > tb[1] else "away")
 
 
 def _link(team_link, name, category=None):
@@ -134,7 +144,9 @@ def _team_cell(m, side, team_link):
 def _result_cell(m, now):
     st = status(m, now)
     if st == "finished":
-        return f'<td class="score">{escape(score_text(m))}</td>'
+        winner = tiebreak_winner(m)
+        note = f'<br><span class="note">{escape(winner)}の勝ち</span>' if winner else ""
+        return f'<td class="score">{escape(score_text(m))}{note}</td>'
     if st == "pending":
         return '<td class="score"><span class="note">結果反映待ち</span></td>'
     return '<td class="score">—</td>'

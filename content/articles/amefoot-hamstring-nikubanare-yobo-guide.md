@@ -84,6 +84,8 @@ cta: sponsor
 4. 腰の痛みや股関節の硬さがある場合は、早めにトレーナーに伝える。腰痛や股関節可動域の低下は関連する要因として挙げられている
 5. 左右で脚の力に差がないか、トレーナーの測定機会があれば確認する
 
+ダッシュ系のメニューの前にどのような動きでウォームアップを組み立てるかは、[アメフトのウォームアップとダイナミックストレッチ](../amefoot-warmup-dynamic-stretch-guide/index.html)で練習前の流れとして整理しています。<!-- index-lane-link -->
+
 夏合宿やシーズン前の時期は、練習の量と強度が一気に上がりやすい場面です。合宿の疲労管理については[アメフトの夏合宿の熱中症対策](../amefoot-gasshuku-necchusho-guide/index.html)や[アメフトの夏合宿の内容とスケジュール](../amefoot-natsugasshuku-naiyou-schedule-guide/index.html)でも整理しています。
 
 ### 試合や測定のスプリントに備える
